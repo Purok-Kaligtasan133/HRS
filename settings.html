@@ -1,0 +1,2111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<style>@media (min-width:769px) and (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <!-- PREVENT CACHING -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+<title>Settings — Purok Kaligtasan</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/uniform-styles.css">
+<link rel="stylesheet" href="css/header-styles.css">
+<link rel="stylesheet" href="css/user-style.css">
+<link rel="stylesheet" href="css/consistency-mobile.css">
+<script src="js/force-logout.js"></script>
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/page-transition.css">
+<script type="speculationrules">{"prefetch":[{"source":"document","where":{"selector_matches":".sidebar a[href$=\".html\"]"},"eagerness":"immediate"}]}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f7a4a">
+<script src="js/offline.js"></script>
+<script src="js/session-check.js"></script>
+<script src="js/security.js"></script>
+<script src="js/app-settings.js"></script>
+<style>
+   :root{
+    --bg:#f6f8f7;
+    --card-bg:#fff;
+    --muted:#6b6f6b;
+    --accent1:#0f7a4a;
+    --accent2:#34b78f;
+    --accent3: #ff7a00;
+    --accent4: #ffa500;
+    --light-green: #e9f7f2;
+    --border: #e1e8e5;
+    --shadow: 0 6px 18px rgba(6,30,20,0.06);
+    --shadow-dark: 0 6px 20px rgba(5,40,25,0.12);
+    --radius:12px;
+    --radius-sm:8px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+   }
+   /* Modal Animation */
+   @keyframes modalSlideUp {
+     from { 
+         opacity: 0;
+         transform: translateY(8px);
+     }
+     to { 
+         opacity: 1;
+         transform: translateY(0);
+     }
+   }
+   
+   /* Password strength indicator */
+   .password-strength {
+     margin-top: 5px;
+     font-size: 0.7rem;
+   }
+   .strength-weak { color: #dc2626; }
+   .strength-medium { color: #ff9800; }
+   .strength-strong { color: #0f7a4a; }
+   .strength-very-strong { color: #0f7a4a; font-weight: bold; }
+   
+   /* Enhanced tooltips for protected admin buttons */
+   .actions-cell button[disabled] {
+     position: relative;
+   }
+
+   .actions-cell button[disabled]:hover::after {
+     content: attr(title);
+     position: absolute;
+     bottom: 100%;
+     left: 50%;
+     transform: translateX(-50%);
+     background: #333;
+     color: white;
+     padding: 4px 8px;
+     border-radius: 4px;
+     font-size: 0.7rem;
+     white-space: nowrap;
+     z-index: 1000;
+     margin-bottom: 5px;
+   }
+
+   .actions-cell button[disabled]:hover::before {
+     content: "";
+     position: absolute;
+     bottom: 100%;
+     left: 50%;
+     transform: translateX(-50%);
+     border: 5px solid transparent;
+     border-top-color: #333;
+     z-index: 1000;
+     margin-bottom: -5px;
+   }
+
+   /* Protected admin row styling */
+   .users-table tbody tr:hover {
+     background: rgba(52,183,143,0.05);
+   }
+
+   /* Special styling for protected admin row */
+   .users-table tbody tr:has(.actions-cell button[disabled]) {
+     background: rgba(255, 245, 204, 0.1);
+   }
+
+   .users-table tbody tr:has(.actions-cell button[disabled]):hover {
+     background: rgba(255, 245, 204, 0.2);
+   }
+   
+   /* Background decorative elements */
+   .bg-pattern {
+     position: absolute;
+     width: 100%;
+     height: 100%;
+     overflow: hidden;
+     z-index: -1;
+   }
+   
+   .bg-circle {
+     position: absolute;
+     border-radius: 50%;
+     background: rgba(15, 122, 74, 0.05);
+   }
+   
+   .circle-1 {
+     width: 300px;
+     height: 300px;
+     top: -150px;
+     right: -150px;
+   }
+   
+   .circle-2 {
+     width: 200px;
+     height: 200px;
+     bottom: -100px;
+     left: -100px;
+     background: rgba(255, 122, 0, 0.05);
+   }
+   
+   .circle-3 {
+     width: 150px;
+     height: 150px;
+     top: 50%;
+     left: 10%;
+     background: rgba(52, 183, 143, 0.05);
+   }
+   .admin-only {
+    display: none !important;
+}
+
+/* Class to show admin elements - applied by JavaScript */
+.admin-only.admin-visible {
+    display: block !important;
+}
+
+/* For list items */
+li.admin-only {
+    display: none !important;
+}
+
+li.admin-only.admin-visible {
+    display: list-item !important;
+}
+   /* Description Styling */
+   #disc {
+    margin-bottom: 10px;
+    background: var(--light-green);
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--accent1);
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+   }
+   
+   body {
+    background-color: var(--bg);
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    padding-bottom: 70px;
+   }
+
+   .page-container{
+    max-width:1200px;
+    margin: auto;
+    padding:12px;
+    display:grid;
+    grid-template-columns:260px 1fr;
+    gap:18px;
+    align-items:start;
+    transition: grid-template-columns 0.3s ease;
+   }
+
+   .page-container.collapsed {
+    grid-template-columns: 60px 1fr;
+   }
+
+   /* Topbar - Enhanced */
+   .topbar{
+    grid-column:1/-1;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 14px;
+    border-radius:var(--radius);
+    background:linear-gradient(90deg, var(--accent1), var(--accent2));
+    color:#fff;
+    box-shadow:var(--shadow-dark);
+   }
+
+   .brand{
+    display:flex;
+    gap:12px;
+    align-items:center;
+   }
+
+   .brand .logo{
+    width:60px;
+    height:60px;
+    border-radius:var(--radius-sm);
+    object-fit:contain;
+   }
+
+   .brand-text h1 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+   }
+
+   .brand-text p {
+    font-size:12px;
+    opacity:0.95;
+    margin: 4px 0 0 0;
+   }
+
+   .user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+   }
+
+   #userName {
+    font-weight: 600;
+    border-radius: 20px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+   }
+
+   #logoutBtn {
+    background: rgba(255,255,255,0.25);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+   }
+
+   #logoutBtn:hover {
+    background: rgba(255,255,255,0.25);
+    transform: translateY(-1px);
+   }
+
+   /* Sidebar - Collapsible */
+   .sidebar{
+    background:linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0.20));
+    border-radius:var(--radius);
+    padding:12px;
+    height:calc(100vh - 120px);
+    position:sticky;
+    top:72px;
+    overflow:auto;
+    transition: width 0.3s ease;
+    z-index: 100;
+   }
+
+   .sidebar-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+   }
+
+   .sidebar-toggle {
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+   }
+
+   .sidebar-toggle:hover {
+    transform: scale(1.1);
+   }
+
+   .sidebar ul{
+    list-style:none;
+    padding:0;
+    margin:0;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    flex: 1;
+   }
+
+   .sidebar li a{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    text-decoration: none;
+    color: var(--muted);
+    border-radius: var(--radius-sm);
+    transition: all 0.3s ease;
+    font-weight: 500;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+   }
+
+   .sidebar li a:hover{
+    background: var(--light-green);
+    color: var(--accent1);
+   }
+
+   .sidebar li a.active{
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(15,122,74,0.2);
+   }
+
+   .sidebar li a .menu-icon {
+    font-size: 1.2rem;
+    width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+   }
+
+   .sidebar li a .menu-text {
+    transition: opacity 0.3s ease;
+   }
+
+   .page-container.collapsed .sidebar li a .menu-text {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+   }
+
+   /* REMOVED: Mobile Logout Button in Sidebar */
+   .mobile-logout-container {
+    display: none !important;
+   }
+
+   /* Content Area */
+   .content-area{
+    background:linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0.6));
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:0 8px 22px rgba(10,20,16,0.06);
+    min-height:72vh;
+    height: calc(100vh - 120px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+   }
+
+   /* Content Header */
+   .content-header {
+    margin-top: 0;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+   }
+
+   .content-header h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--accent1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+   }
+
+   /* Mobile Bottom Navigation - Fixed Position */
+   .mobile-bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid var(--border);
+    z-index: 1000;
+    padding: 8px 0;
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+    height: 70px;
+    box-sizing: border-box;
+    overflow: hidden;
+   }
+
+   .mobile-nav-items {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 100%;
+   }
+
+   .mobile-nav-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-decoration: none !important;
+    color: var(--muted) !important;
+    padding: 8px 12px !important;
+    border-radius: var(--radius-sm) !important;
+    transition: all 0.3s ease !important;
+    min-width: 60px !important;
+    flex: 1 !important;
+    height: 100% !important;
+    justify-content: center !important;
+   }
+
+   /* Admin items - initially hidden */
+   .mobile-nav-item.admin-only {
+    display: none !important;
+   }
+
+   /* Show admin items when user is admin */
+   .mobile-nav-item.admin-only.admin-visible {
+    display: flex !important;
+   }
+
+   /* Active state for all tabs */
+   .mobile-nav-item.active {
+    color: var(--accent1) !important;
+    background: var(--light-green) !important;
+   }
+
+   /* Icon and text for all tabs */
+   .mobile-nav-icon {
+    font-size: 1.2rem !important;
+    margin-bottom: 4px !important;
+    display: block !important;
+    text-align: center !important;
+    width: 100% !important;
+   }
+
+   .mobile-nav-text {
+    font-size: 0.7rem !important;
+    font-weight: 500 !important;
+    display: block !important;
+    text-align: center !important;
+    width: 100% !important;
+   }
+
+   /* Mobile Styles */
+   @media (max-width: 768px) {
+    body {
+        padding-bottom: 70px;
+    }
+    
+    .page-container {
+        grid-template-columns: 1fr !important;
+        padding: 8px;
+        gap: 12px;
+        margin-bottom: 0;
+    }
+    
+    .page-container.collapsed {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .sidebar {
+        display: none !important;
+    }
+    
+    .mobile-bottom-nav {
+        display: flex !important;
+        flex-direction: column;
+    }
+    
+    .mobile-menu-toggle {
+        display: none !important;
+    }
+    
+    .content-area {
+        height: auto;
+        min-height: calc(100vh - 140px);
+        padding: 12px;
+        margin-bottom: 0;
+    }
+    
+    .user-info {
+        gap: 8px;
+    }
+    
+    #userName {
+        font-size: 0.9rem;
+        padding: 6px 12px;
+    }
+    
+    #logoutBtn {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .content-area {
+        margin-bottom: 70px;
+    }
+    
+    .users-table-wrap {
+        overflow-x: auto;
+        min-width: 100%;
+    }
+    
+    .users-table {
+        table-layout: auto;
+        min-width: 700px;
+    }
+    
+    .users-table th,
+    .users-table td {
+        font-size: 12px;
+        padding: 10px 8px;
+    }
+    
+    .users-table th:nth-child(1),
+    .users-table th:nth-child(2),
+    .users-table th:nth-child(3),
+    .users-table th:nth-child(4),
+    .users-table th:nth-child(5),
+    #activityTable th:nth-child(1),
+    #activityTable th:nth-child(2),
+    #activityTable th:nth-child(3),
+    #activityTable th:nth-child(4),
+    #activityTable th:nth-child(5),
+    #activityTable th:nth-child(6),
+    #logsTable th:nth-child(1),
+    #logsTable th:nth-child(2),
+    #logsTable th:nth-child(3),
+    #logsTable th:nth-child(4),
+    #logsTable th:nth-child(5) {
+        width: auto !important;
+        min-width: auto !important;
+    }
+    
+    .users-table td {
+        white-space: nowrap;
+    }
+    
+    #logsTable td:nth-child(5) {
+        white-space: normal;
+        min-width: 150px;
+        max-width: 200px;
+    }
+    
+    .modal-overlay {
+        padding: 8px;
+    }
+    
+    .modal-box {
+        max-width: 92%;
+        padding: 12px;
+        margin: 8px;
+    }
+    
+    .modal-header {
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+    }
+    
+    .modal-header h3 {
+        font-size: 1rem;
+    }
+    
+    .modal-delete .modal-header,
+    .modal-reset .modal-header {
+        margin: -12px -12px 12px -12px;
+        padding: 10px 12px;
+    }
+    
+    .modal-delete .warning-icon,
+    .modal-reset .reset-icon {
+        font-size: 1.8rem;
+    }
+    
+    .modal-delete .warning-text,
+    .modal-reset .reset-text {
+        font-size: 0.85rem;
+    }
+    
+    .form-group {
+        margin-bottom: 8px;
+    }
+    
+    .form-control {
+        padding: 6px 8px;
+        height: 34px;
+        font-size: 0.82rem;
+    }
+    
+    .btn {
+        padding: 6px 10px;
+        height: 34px;
+        font-size: 0.8rem;
+    }
+    
+    #logsModal .modal-box {
+        max-width: 98%;
+        max-height: 85vh;
+    }
+    
+    #logsModal .modal-header h3 {
+        font-size: 1rem;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .toolbar-row-1 {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .toggle-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .toolbar-row-2 {
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+    
+    .cards-row {
+        flex-direction: column;
+    }
+    
+    .card {
+        min-width: 100%;
+    }
+    
+    .actions-cell {
+        justify-content: flex-start;
+    }
+   }
+
+   /* Tablet Styles */
+   @media (min-width: 769px) and (max-width: 1024px) {
+    .page-container {
+        max-width: 95%;
+        grid-template-columns: 220px 1fr;
+        gap: 15px;
+        padding: 10px;
+    }
+    
+    .content-area {
+        padding: 15px;
+    }
+    
+    .mobile-bottom-nav {
+        display: none;
+    }
+   }
+
+   /* Desktop Styles */
+   @media (min-width: 1025px) {
+    .mobile-bottom-nav {
+        display: none;
+    }
+    
+    .mobile-menu-toggle {
+        display: none;
+    }
+   }
+
+   /* Print styles */
+   @media print {
+    body * {
+        visibility: hidden;
+        background: white !important;
+        color: black !important;
+    }
+    
+    .content-area,
+    .content-area * {
+        visibility: visible;
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+    }
+    
+    .content-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100% !important;
+        height: auto !important;
+        padding: 20px !important;
+        overflow: visible !important;
+        page-break-before: always;
+    }
+    
+    .page-container {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+    
+    .topbar,
+    .sidebar,
+    .toolbar,
+    .mobile-bottom-nav,
+    .mobile-menu-toggle {
+        display: none !important;
+    }
+   }
+
+   /* Stats - Made Smaller */
+   .stats-container {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+   }
+
+   .stat-item {
+    text-align: center;
+    min-width: 70px;
+    padding: 6px 8px;
+    background: white;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+   }
+
+   .stat-item span {
+    font-size: 0.75rem;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 2px;
+   }
+
+   .stat-item .value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent1);
+    display: block;
+   }
+
+   /* Toolbar - New Layout */
+   .toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+   }
+
+   /* Toolbar Row with Search and Toggle */
+   .toolbar-row-1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+   }
+
+   /* Full width search bar */
+   .search-container {
+    position: relative;
+    flex: 1;
+    width: 100%;
+   }
+
+   .search-container i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 0.9rem;
+    z-index: 1;
+   }
+
+   .search-box{
+    padding: 10px 12px 10px 32px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    background: white;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+   }
+
+   .search-box:focus {
+    outline: none;
+    border-color: var(--accent1);
+    box-shadow: 0 0 0 3px rgba(15,122,74,0.1);
+   }
+
+   /* Simple toggle buttons on the right */
+   .toggle-buttons {
+    display: flex;
+    gap: 4px;
+    background: var(--light-green);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    min-width: 180px;
+    justify-content: center;
+   }
+
+   .toggle-btn {
+    padding: 6px 12px;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--muted);
+    min-width: 60px;
+    text-align: center;
+    white-space: nowrap;
+   }
+
+   .toggle-btn:hover {
+    background: rgba(255,255,255,0.7);
+    color: var(--accent1);
+   }
+
+   .toggle-btn.active {
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    color: white;
+    box-shadow: 0 2px 4px rgba(15,122,74,0.2);
+   }
+
+   .toolbar-row-2 {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    align-items: center;
+   }
+
+   /* Cards Row */
+   .cards-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+   }
+
+   .card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    flex: 1;
+    min-width: 200px;
+   }
+
+   .card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: var(--accent1);
+    font-size: 1rem;
+   }
+
+   .stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent1);
+    margin-top: 8px;
+   }
+
+   /* Fix table glitching - Improved */
+   .users-table-wrap {
+       flex: 1;
+       background: white;
+       border-radius: var(--radius);
+       box-shadow: var(--shadow);
+       overflow: hidden;
+       position: relative;
+       margin-bottom: 16px;
+       border: 1px solid var(--border);
+       min-height: 400px;
+       display: flex;
+       flex-direction: column;
+       overflow-x: auto;
+   }
+
+   .users-table {
+       width: 100%;
+       border-collapse: separate;
+       border-spacing: 0;
+       font-size: 14px;
+       table-layout: fixed;
+       min-width: 880px;
+   }
+
+   /* Fixed column widths for users table */
+   .users-table th:nth-child(1) { width: 15%; min-width: 120px; }
+   .users-table th:nth-child(2) { width: 18%; min-width: 140px; }
+   .users-table th:nth-child(3) { width: 8%;  min-width: 80px; }
+   .users-table th:nth-child(4) { width: 15%; min-width: 130px; }
+   .users-table th:nth-child(5) { width: 10%; min-width: 100px; }
+   .users-table th:nth-child(6) { width: 12%; min-width: 110px; }
+   .users-table th:nth-child(7) { width: 23%; min-width: 190px; }
+
+   /* Status badges / filters */
+   .status-badge { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:12px; font-size:0.75rem; font-weight:600; white-space:nowrap; }
+   .status-badge::before { content:''; width:7px; height:7px; border-radius:50%; background:currentColor; }
+   .status-online   { background:#dcfce7; color:#15803d; }
+   .status-active   { background:#f1f5f9; color:#475569; }
+   .status-disabled { background:#fee2e2; color:#b91c1c; }
+   .users-table tr.row-disabled td:not(.actions-cell) { opacity:0.55; }
+   .toolbar-row-filters { display:flex; gap:10px; flex-wrap:wrap; }
+   .filter-select { height:38px; min-width:190px; padding:0 12px; border:1px solid var(--border); border-radius:8px; background:#fff; font-size:0.85rem; color:#1e293b; }
+   .temp-pass-box { margin:10px 0 4px; padding:10px; background:#f8fafc; border:1px dashed #94a3b8; border-radius:8px; text-align:center; }
+   .temp-pass-box code { display:block; font-size:1.25rem; letter-spacing:1px; font-weight:700; color:#0f172a; margin:4px 0 8px; user-select:all; }
+   .delete-warn { margin-top:8px; padding:6px 8px; background:#fff7ed; border-radius:6px; font-size:0.7rem; text-align:left; color:#9a3412; }
+   .delete-warn + .delete-warn { margin-top:4px; }
+
+   /* Fixed column widths for activity table */
+   #activityTable th:nth-child(1) { width: 15%; min-width: 100px; }
+   #activityTable th:nth-child(2) { width: 12%; min-width: 80px; }
+   #activityTable th:nth-child(3) { width: 20%; min-width: 140px; }
+   #activityTable th:nth-child(4) { width: 20%; min-width: 140px; }
+   #activityTable th:nth-child(5) { width: 15%; min-width: 100px; }
+   #activityTable th:nth-child(6) { width: 18%; min-width: 120px; }
+
+   /* Fixed column widths for logs table */
+   #logsTable th:nth-child(1) { width: 20%; min-width: 150px; }
+   #logsTable th:nth-child(2) { width: 15%; min-width: 100px; }
+   #logsTable th:nth-child(3) { width: 15%; min-width: 100px; }
+   #logsTable th:nth-child(4) { width: 15%; min-width: 100px; }
+   #logsTable th:nth-child(5) { width: 35%; min-width: 200px; }
+
+   .users-table th {
+       background: var(--light-green);
+       padding: 14px 10px;
+       text-align: center;
+       font-weight: 600;
+       position: sticky;
+       top: 0;
+       z-index: 100;
+       font-size: 14px;
+       color: var(--accent1);
+       border-bottom: 2px solid rgba(15,122,74,0.15);
+       white-space: nowrap;
+       vertical-align: middle;
+       height: 44px;
+       box-sizing: border-box;
+   }
+
+   .users-table td {
+       padding: 12px 10px;
+       font-size: 14px;
+       border-bottom: 1px solid rgba(15,122,74,0.08);
+       vertical-align: middle;
+       color: var(--muted);
+       text-align: center;
+       height: 44px;
+       box-sizing: border-box;
+       line-height: 1.4;
+       word-wrap: break-word;
+       overflow: hidden;
+       text-overflow: ellipsis;
+       white-space: nowrap;
+   }
+
+   #logsTable td:nth-child(5) {
+       white-space: normal;
+       word-wrap: break-word;
+       overflow-wrap: break-word;
+       text-align: left;
+       max-width: 300px;
+       min-width: 200px;
+       text-overflow: unset;
+   }
+
+   /* Center role badges */
+   .users-table td:nth-child(3) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   }
+
+   .users-table tbody tr:hover {
+    background: rgba(52,183,143,0.05);
+   }
+
+   /* Actions column */
+   .actions-cell {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+   }
+
+   .icon-btn {
+    background: none;
+    border: 0;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    transition: all 0.2s ease;
+   }
+
+   .icon-btn:hover {
+    background: var(--light-green);
+    color: var(--accent1);
+    transform: translateY(-1px);
+   }
+
+   /* Button styles */
+   .btn {
+    border: 0;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 600;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    color: #fff;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    height: 36px;
+    box-sizing: border-box;
+    position: relative;
+   }
+
+   .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(15,122,74,0.2);
+   }
+
+   .btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+   }
+
+   .btn-secondary {
+    background: transparent;
+    color: var(--accent1);
+    border: 1px solid var(--accent1);
+   }
+
+   /* Save button loading state */
+   .btn-saving {
+    opacity: 0.8;
+    pointer-events: none;
+   }
+
+   .btn-saving i {
+    animation: spin 1s linear infinite;
+   }
+
+   @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+   }
+
+   /* Modal overlay styles */
+   .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 16px;
+   }
+
+   /* Form styles */
+   .form-group {
+    margin-bottom: 10px;
+   }
+
+   .form-group label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 500;
+   }
+
+   .form-control {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    box-sizing: border-box;
+    height: 36px;
+   }
+
+   .form-control:focus {
+    outline: none;
+    border-color: var(--accent1);
+    box-shadow: 0 0 0 3px rgba(15,122,74,0.1);
+   }
+
+   .form-hint {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 3px;
+   }
+
+   .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+   }
+
+   /* Modal body input with icon */
+   .modal-body .input-with-icon {
+    position: relative;
+   }
+
+   .modal-body .input-with-icon .password-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 3px;
+   }
+
+   .modal-body .input-with-icon input {
+    padding-right: 32px !important;
+   }
+
+   /* Tabs styling */
+   .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 4px;
+   }
+
+   .tab-btn {
+    padding: 8px 16px;
+    background: var(--light-green);
+    border: none;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--muted);
+    transition: all 0.2s ease;
+    position: relative;
+    bottom: -2px;
+   }
+
+   .tab-btn:hover {
+    background: rgba(15,122,74,0.1);
+   }
+
+   .tab-btn.active {
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    color: white;
+    box-shadow: 0 2px 4px rgba(15,122,74,0.2);
+    border-bottom: 2px solid var(--accent1);
+   }
+
+   .tab-content {
+    display: none;
+   }
+
+   .tab-content.active {
+    display: block;
+   }
+
+   /* Sub-tabs for audit logs */
+   .tab-btn-small {
+       padding: 6px 12px;
+       background: var(--light-green);
+       border: none;
+       border-radius: var(--radius-sm);
+       cursor: pointer;
+       font-weight: 500;
+       color: var(--muted);
+       transition: all 0.2s ease;
+       font-size: 0.85rem;
+       margin-right: 4px;
+   }
+
+   .tab-btn-small:hover {
+       background: rgba(15,122,74,0.1);
+   }
+
+   .tab-btn-small.active {
+       background: linear-gradient(90deg, var(--accent1), var(--accent2));
+       color: white;
+       box-shadow: 0 2px 4px rgba(15,122,74,0.2);
+   }
+
+   /* ============ FIXED STATUS BADGES - SMALL DOT ONLY, NO BACKGROUND ============ */
+   .status-badge {
+       display: inline-flex;
+       align-items: center;
+       gap: 4px;
+       font-size: 0.8rem;
+       font-weight: 500;
+       padding: 0;
+       background: transparent !important;
+       border: none !important;
+   }
+
+   .status-online {
+       color: #0f7a4a;
+       background: transparent !important;
+       border: none !important;
+   }
+
+   .status-online::before {
+       content: "●";
+       font-size: 0.65rem;
+       color: #22c55e;
+       margin-right: 3px;
+       display: inline-block;
+   }
+
+   .status-offline {
+       color: #94a3b8;
+       background: transparent !important;
+       border: none !important;
+   }
+
+   .status-offline::before {
+       content: "○";
+       font-size: 0.65rem;
+       color: #cbd5e1;
+       margin-right: 3px;
+       display: inline-block;
+   }
+
+   .status-idle {
+       color: #f59e0b;
+       background: transparent !important;
+       border: none !important;
+   }
+
+   .status-idle::before {
+       content: "◔";
+       font-size: 0.65rem;
+       color: #f59e0b;
+       margin-right: 3px;
+       display: inline-block;
+   }
+   
+   /* ============ FIXED TABLE GLITCHING ============ */
+   .users-table-wrap {
+       overflow-x: auto;
+       overflow-y: auto;
+       -webkit-overflow-scrolling: touch;
+       position: relative;
+       scroll-behavior: smooth;
+   }
+   
+   .users-table {
+       border-collapse: collapse;
+       width: 100%;
+   }
+   
+   .users-table th, 
+   .users-table td {
+       white-space: nowrap;
+       padding: 12px 12px;
+   }
+   
+   /* Allow description/wrapping columns to wrap */
+   #logsTable td:nth-child(5) {
+       white-space: normal;
+       word-break: break-word;
+       min-width: 200px;
+       max-width: 300px;
+   }
+   
+   #activityTable td:nth-child(3),
+   #activityTable td:nth-child(4) {
+       white-space: nowrap;
+   }
+   
+   /* Force scrollbar on users table */
+   .users-table-wrap {
+       overflow-y: auto !important;
+       max-height: 500px !important;
+   }
+
+   /* On desktop, make it taller */
+   @media (min-width: 1025px) {
+       .users-table-wrap {
+           max-height: calc(100vh - 300px) !important;
+       }
+   }
+   
+   /* Highlight search matches */
+   .highlight-match {
+       background-color: #fffe8a;
+       padding: 1px 2px;
+       border-radius: 3px;
+       font-weight: bold;
+   }
+
+   /* Keep original role cell styling */
+   .role-cell span {
+       display: inline-block;
+   }
+   
+
+/* ===== DESKTOP CONSISTENCY (shared across all pages) ===== */
+@media (min-width: 769px) {
+    .content-area { padding: 24px; }
+    .content-header h2, .welcome-content h2 { font-size: 1.4rem; font-weight: 700; }
+    html body .content-area #disc { font-size: 0.8rem; line-height: 1.5; padding: 12px 16px !important; margin-bottom: 12px !important; }
+    .btn { height: 36px; padding: 6px 14px; font-size: 0.85rem; border-radius: 8px; }
+    .card, .chart-card, .module-card, .info-card { border-radius: 12px; }
+}
+/* ===== END DESKTOP CONSISTENCY ===== */
+</style>
+<script src="js/mobile-user.js" defer></script>
+<script src="js/sidebar-state.js" defer></script>
+<script src="js/modern-select.js" defer></script>
+<script src="js/modern-date.js" defer></script>
+<script src="js/notifications.js" defer></script>
+<link rel="stylesheet" href="css/modern-dropdown.css">
+</head>
+<body>
+    <!-- Background pattern -->
+    <div class="bg-pattern">
+        <div class="bg-circle circle-1"></div>
+        <div class="bg-circle circle-2"></div>
+        <div class="bg-circle circle-3"></div>
+    </div>
+<div class="page-container">
+<script>try{if(localStorage.getItem('sidebarCollapsed')==='1'&&window.innerWidth>768)document.currentScript.parentNode.classList.add('collapsed')}catch(e){}</script>
+<header class="topbar">
+    <div class="brand">
+        <img src="assets/MDRRMO Logo.png" class="logo" alt="Logo"/>
+        <div class="brand-text">
+            <h1>PUROK KALIGTASAN 133</h1>
+            <p>MDRRMO Alitagtag – Household Records System</p>
+        </div>
+    </div>
+    <div class="user-info">
+        <div class="user-dropdown" id="userDropdown">
+            <div class="user-btn" id="userBtn">
+                <i class="fas fa-user-circle"></i>
+                <span class="user-avatar" id="userAvatar">U</span>
+                <div class="user-info-dropdown">
+                    <span class="user-fullname" id="userFullname">Loading...</span>
+                    <span class="user-role-dropdown" id="userRole">Loading...</span>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="dropdown-menu">
+                <div class="mobile-user-card">
+                    <div class="muc-name" id="mobileFullname"></div>
+                    <div class="muc-username" id="mobileUsername"></div>
+                </div>
+                <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-container">
+      <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+<ul>
+    <li><a href="dashboard.html">
+        <span class="menu-icon"><i class="fas fa-tachometer-alt"></i></span> 
+        <span class="menu-text">Dashboard</span>
+    </a></li>
+    <li><a href="dataForm.html">
+        <span class="menu-icon"><i class="fas fa-edit"></i></span> 
+        <span class="menu-text">Data Entry</span>
+    </a></li>
+    <li><a href="records.html">
+        <span class="menu-icon"><i class="fas fa-database"></i></span> 
+        <span class="menu-text">Records & Management</span>
+    </a></li>
+    <li><a href="charts.html">
+        <span class="menu-icon"><i class="fas fa-chart-bar"></i></span> 
+        <span class="menu-text">Charts & Analytics</span>
+    </a></li>
+    <li class="admin-only"><a href="users.html">
+        <span class="menu-icon"><i class="fas fa-users-cog"></i></span> 
+        <span class="menu-text">User Management</span>
+    </a></li>
+    <li class="admin-only"><a href="settings.html" class="active">
+        <span class="menu-icon"><i class="fas fa-cog"></i></span>
+        <span class="menu-text">Settings</span>
+    </a></li>
+</ul>
+    </div>
+  </aside>
+
+  <!-- Error Message -->
+  <div class="error-message" id="errorMessage" style="display: none;">
+    <i class="fas fa-exclamation-triangle"></i> 
+    <span id="errorText">Failed to fetch data. Please check your connection.</span>
+    <button onclick="document.getElementById('errorMessage').style.display = 'none'" style="float:right; background:none; border:none; color:#c00; cursor:pointer;">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+<style>
+.st-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;border-bottom:1px solid var(--border);padding-bottom:0}
+.st-tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font-size:.88rem;font-weight:600;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.st-tab.active{color:var(--accent1);border-bottom-color:var(--accent1)}
+.st-pane{display:none}.st-pane.active{display:block}
+.st-card{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.st-card h3{margin:0 0 4px;font-size:1rem;color:#1e293b}.st-sub{margin:0 0 12px;font-size:.78rem;color:var(--muted);line-height:1.45}
+.st-grid{display:grid;grid-template-columns:230px 1fr;gap:14px;align-items:start}
+.st-flist{display:flex;flex-direction:column;gap:6px}
+.st-fbtn{text-align:left;background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:.85rem;font-weight:600;color:#334155;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.st-fbtn small{font-weight:500;color:var(--muted)}
+.st-fbtn.active{border-color:var(--accent1);background:var(--light-green);color:#0b5d38}
+.st-row{display:grid;grid-template-columns:minmax(150px,1.6fr) 74px minmax(120px,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed #e8eeeb}
+.st-row.head{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;border-bottom:1px solid var(--border)}
+.st-row input[type=text],.st-row select,.st-inp{width:100%;box-sizing:border-box;padding:7px 9px;border:1px solid var(--border);border-radius:8px;font-size:.84rem;background:#fff;font-family:inherit}
+.st-row.hid .nm{opacity:.55}.st-row.gone{display:none}
+.st-count{font-size:.78rem;color:#475569;text-align:center}.st-count b{color:#0f7a4a}
+.st-acts{display:flex;gap:4px;justify-content:flex-end}
+.st-ib{width:30px;height:30px;border:1px solid var(--border);background:#fff;border-radius:8px;cursor:pointer;color:#475569;font-size:.78rem}
+.st-ib:hover{background:var(--light-green);color:#0b5d38}.st-ib.danger:hover{background:#fee2e2;color:#b91c1c}
+.st-btn{background:var(--accent1);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-weight:600;font-size:.84rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.st-btn.ghost{background:#fff;color:#334155;border:1px solid var(--border)}.st-btn:disabled{opacity:.55;cursor:default}
+.st-lab{display:block;font-size:.76rem;font-weight:700;color:#475569;margin:0 0 4px}
+.st-field{margin-bottom:12px;max-width:420px}.st-field small{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+.st-switch{display:flex;gap:9px;align-items:flex-start;margin-bottom:12px;font-size:.86rem;color:#1e293b}.st-switch input{margin-top:3px}
+.st-switch small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px}
+.st-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.st-warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:10px 12px;font-size:.8rem;margin-bottom:12px;display:none}
+.st-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 14px}
+.st-cols label{font-size:.82rem;display:flex;gap:7px;align-items:center;padding:3px 0}
+.st-hist{font-size:.78rem;color:#475569;max-height:240px;overflow:auto}.st-hist div{padding:6px 0;border-bottom:1px dashed #e8eeeb}.st-hist time{color:var(--muted);font-size:.7rem;display:block}
+.st-ov{position:fixed;inset:0;background:rgba(0,0,0,.35);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;z-index:10001;padding:16px}
+.st-ov.open{display:flex}.st-box{background:#fff;border-radius:14px;max-width:520px;width:100%;max-height:86vh;overflow:auto;padding:18px;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+.st-box h3{margin:0 0 8px;font-size:1rem}.st-box ul{margin:8px 0 12px;padding-left:18px;font-size:.84rem;color:#334155;line-height:1.5}
+.st-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0f7a4a;color:#fff;padding:10px 16px;border-radius:10px;font-size:.84rem;z-index:100002;display:none;max-width:90vw}
+.st-toast.err{background:#b91c1c}
+.cf-item{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px dashed #e8eeeb}
+.cf-item.off .cf-nm{opacity:.55}.cf-nm b{font-size:.9rem;color:#1e293b}.cf-meta{font-size:.74rem;color:var(--muted);margin-top:2px}
+.cf-pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.66rem;font-weight:700;margin-left:6px}
+.cf-pill.on{background:#dcfce7;color:#15803d}.cf-pill.off{background:#e2e8f0;color:#475569}
+.cf-prev{border:1px solid var(--border);border-radius:12px;padding:12px;background:#f8fafc;font-size:.82rem}
+.cf-prev .p-path{font-size:.72rem;color:var(--muted);margin-bottom:8px}
+.cf-prev .p-sec{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px}
+.cf-prev .p-sec h4{margin:0 0 8px;font-size:.84rem;color:#0b5d38}
+.cf-prev .p-old{padding:6px 8px;border:1px dashed #cbd5e1;border-radius:7px;margin-bottom:5px;color:#94a3b8;font-size:.76rem}
+.cf-prev .p-new{padding:8px;border:2px solid #7c3aed;border-radius:8px;background:#f5f3ff;margin-top:6px}
+.cf-prev .p-new .t{font-size:.62rem;background:#ede9fe;color:#6d28d9;padding:1px 7px;border-radius:999px;font-weight:700;margin-left:6px}
+.cf-prev .p-new .i{margin-top:5px;background:#fff;border:1px solid var(--border);border-radius:6px;padding:6px 8px;color:#94a3b8;font-size:.76rem}
+@media(max-width:820px){.st-grid{grid-template-columns:1fr}.st-flist{flex-direction:row;flex-wrap:wrap}.st-row{grid-template-columns:1fr 1fr;}.st-row.head{display:none}.st-acts{grid-column:1/-1;justify-content:flex-start}}
+</style>
+  <main class="content-area">
+    <div class="content-header"><h2><i class="fas fa-cog"></i>Settings</h2></div>
+
+    <div class="st-tabs" id="stTabs">
+      <button class="st-tab active" data-pane="fields"><i class="fas fa-list-check"></i> Fields &amp; options</button>
+      <button class="st-tab" data-pane="custom"><i class="fas fa-square-plus"></i> Added fields</button>
+      <button class="st-tab" data-pane="rules"><i class="fas fa-clone"></i> Data rules</button>
+      <button class="st-tab" data-pane="security"><i class="fas fa-shield-halved"></i> Security</button>
+      <button class="st-tab" data-pane="export"><i class="fas fa-file-excel"></i> Excel export</button>
+    </div>
+
+    <!-- ADDED FIELDS -->
+    <section class="st-pane" id="pane-custom">
+      <div class="st-warn" id="stNoSql12"><b>Added fields are not ready.</b> Run <code>sql/12-custom-fields.sql</code> in Supabase, then reload this page.</div>
+      <div class="st-card">
+        <h3>Fields you added</h3>
+        <p class="st-sub">These appear inside the section you choose, in Data Entry and in the Records edit forms. <b>Hide</b> removes a field from the forms but keeps every saved answer (you can show it again). <b>Delete</b> is only possible for a hidden field and erases its answers for good.</p>
+        <div id="cfList"></div>
+        <div class="st-bar"><button class="st-btn" id="cfNew"><i class="fas fa-plus"></i> Add a field</button></div>
+      </div>
+      <div class="st-card" id="cfFormCard" style="display:none">
+        <h3 id="cfFormTitle">Add a field</h3>
+        <div class="st-grid" style="grid-template-columns:minmax(260px,420px) 1fr">
+          <div>
+            <div class="st-field"><label class="st-lab">Field name (what staff will see)</label><input class="st-inp" id="cfLabel" maxlength="60" placeholder="e.g. Blood Type"></div>
+            <div class="st-field"><label class="st-lab">Who is it for?</label>
+              <select class="st-inp" id="cfWho"><option value="both">Head and members</option><option value="head">Household head only</option><option value="member">Members only</option></select></div>
+            <div class="st-field"><label class="st-lab">Which section will it appear in?</label>
+              <select class="st-inp" id="cfSection"></select><small>The field is placed at the end of that section.</small></div>
+            <div class="st-field"><label class="st-lab">Type of answer</label>
+              <select class="st-inp" id="cfType"><option value="text">Text</option><option value="number">Number</option><option value="date">Date</option><option value="dropdown">Dropdown (choose one)</option><option value="yesno">Yes / No</option></select>
+              <small id="cfTypeNote"></small></div>
+            <div class="st-field" id="cfOptWrap"><label class="st-lab">Dropdown options (one per line)</label><textarea class="st-inp" id="cfOpts" rows="4" placeholder="A+&#10;A-&#10;B+"></textarea></div>
+            <label class="st-switch"><input type="checkbox" id="cfReq"><span>Required<small>Staff cannot continue without answering it.</small></span></label>
+            <label class="st-switch"><input type="checkbox" id="cfTag" checked><span>Show the "Added by admin" tag<small>A small tag next to the field name.</small></span></label>
+            <div class="st-bar"><button class="st-btn" id="cfSave"><i class="fas fa-save"></i> Save field</button><button class="st-btn ghost" id="cfCancel">Cancel</button></div>
+          </div>
+          <div>
+            <label class="st-lab">Preview: where staff will see it</label>
+            <div id="cfPreview" class="cf-prev"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIELDS -->
+    <section class="st-pane active" id="pane-fields">
+      <div class="st-warn" id="stNoSql"><b>Settings database not ready.</b> Run <code>sql/11-app-settings.sql</code> in Supabase, then reload this page.</div>
+      <div class="st-grid">
+        <div class="st-flist" id="stFieldList"></div>
+        <div>
+          <div class="st-card" id="stFieldCard">
+            <h3 id="stFieldTitle">Field</h3>
+            <p class="st-sub">Rename options, add new ones, reorder or hide them. When you rename an option, every saved record that uses it is updated too, so your data stays uniform.</p>
+            <div class="st-field"><label class="st-lab" for="stLabel">Field name (shown on the forms)</label><input class="st-inp" id="stLabel" type="text" maxlength="60"></div>
+            <label class="st-switch"><input type="checkbox" id="stRequired"><span>Required<small>The data entry and edit forms will not continue while this field is empty (only when the field is shown).</small></span></label>
+            <div class="st-row head"><div>Option</div><div style="text-align:center">Records</div><div id="stCatHead">Counts on Dashboard as</div><div></div></div>
+            <div id="stOptRows"></div>
+            <div class="st-bar">
+              <input class="st-inp" id="stNewOpt" type="text" placeholder="New option name" style="max-width:260px">
+              <select class="st-inp" id="stNewGroup" style="max-width:220px;display:none"></select>
+              <button class="st-btn ghost" id="stAddOpt"><i class="fas fa-plus"></i> Add option</button>
+            </div>
+            <div class="st-bar">
+              <button class="st-btn" id="stSaveFields"><i class="fas fa-save"></i> Save changes</button>
+              <button class="st-btn ghost" id="stResetFields">Discard changes</button>
+              <span id="stFieldDirty" style="font-size:.78rem;color:#9a3412;display:none">Unsaved changes</span>
+            </div>
+          </div>
+          <div class="st-card"><h3>Recent changes</h3><div class="st-hist" id="stHist">Loading…</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RULES -->
+    <section class="st-pane" id="pane-rules">
+      <div class="st-card">
+        <h3>Duplicate check</h3>
+        <p class="st-sub">Checked when a household is saved in Data Entry.</p>
+        <label class="st-switch"><input type="checkbox" id="rDupOn"><span>Check for possible duplicates<small>Same head name and birthdate, or the same contact number, already in the database.</small></span></label>
+        <div class="st-field"><label class="st-lab" for="rDupMode">When a possible duplicate is found</label>
+          <select class="st-inp" id="rDupMode"><option value="warn">Warn, but let the user continue</option><option value="block">Block saving</option></select></div>
+        <label class="st-switch"><input type="checkbox" id="rDupName"><span>Match on head name + birthdate</span></label>
+        <label class="st-switch"><input type="checkbox" id="rDupContact"><span>Match on contact number</span></label>
+        <div class="st-bar"><button class="st-btn" id="stSaveRules"><i class="fas fa-save"></i> Save</button></div>
+      </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section class="st-pane" id="pane-security">
+      <div class="st-card">
+        <h3>Sessions</h3>
+        <div class="st-field"><label class="st-lab" for="sIdle">Staff automatic logout after (minutes of no activity)</label><input class="st-inp" id="sIdle" type="number" min="0" max="480"><small>0 = never. Otherwise 5 to 480. A warning shows one minute before.</small></div>
+        <label class="st-switch"><input type="checkbox" id="sGuestOn"><span>Allow “Continue as Guest” on the login page<small>Turn off to stop all guest access.</small></span></label>
+        <div class="st-field"><label class="st-lab" for="sGuestIdle">Guest automatic logout after (minutes)</label><input class="st-inp" id="sGuestIdle" type="number" min="5" max="240"></div>
+      </div>
+      <div class="st-card">
+        <h3>Passwords</h3>
+        <div class="st-field"><label class="st-lab" for="sPwMin">Minimum password length</label><input class="st-inp" id="sPwMin" type="number" min="6" max="32"><small>Applies when users set a new password. Existing passwords are not affected.</small></div>
+        <div class="st-field"><label class="st-lab" for="sTempLen">Temporary password length</label><input class="st-inp" id="sTempLen" type="number" min="8" max="32"></div>
+        <div class="st-bar"><button class="st-btn" id="stSaveSec"><i class="fas fa-save"></i> Save</button></div>
+      </div>
+    
+      <div class="st-card">
+        <h3>Check notifications</h3>
+        <p class="st-sub">Staff do not see what other staff of the same barangay did? Press the button. It checks the notification setup in the database and shows what is missing.</p>
+        <div class="st-bar" style="margin-top:0"><button class="st-btn" id="stNotifCheck"><i class="fas fa-stethoscope"></i> Check notifications</button></div>
+        <div id="stNotifOut" style="margin-top:12px;font-size:.82rem;color:#334155;line-height:1.55"></div>
+      </div>
+    </section>
+
+    <!-- EXPORT -->
+    <section class="st-pane" id="pane-export">
+      <div class="st-card">
+        <h3>Columns in the Excel export</h3>
+        <p class="st-sub">Untick the columns you do not want in the downloaded Excel file (for example contact numbers or coordinates when sharing with another office). The first three columns are always included.</p>
+        <div class="st-cols" id="stCols"></div>
+        <div class="st-bar"><button class="st-btn" id="stSaveCols"><i class="fas fa-save"></i> Save</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="st-ov" id="stConfirm"><div class="st-box"><h3 id="stCTitle">Confirm changes</h3><div id="stCBody"></div>
+  <div class="st-bar" style="justify-content:flex-end"><button class="st-btn ghost" id="stCNo">Cancel</button><button class="st-btn" id="stCYes"><i class="fas fa-check"></i> Apply</button></div></div></div>
+<div class="st-ov" id="cfDel"><div class="st-box"><h3>Delete field permanently</h3><div id="cfDelBody"></div>
+  <div class="st-field" style="max-width:none"><label class="st-lab" id="cfDelLab"></label><input class="st-inp" id="cfDelType" autocomplete="off"></div>
+  <div class="st-bar" style="justify-content:space-between"><button class="st-btn ghost" id="cfDelDl"><i class="fas fa-download"></i> Download answers first (CSV)</button>
+  <span style="display:flex;gap:8px"><button class="st-btn ghost" id="cfDelNo">Cancel</button><button class="st-btn" id="cfDelYes" style="background:#b91c1c" disabled><i class="fas fa-trash"></i> Delete forever</button></span></div></div></div>
+<div class="st-toast" id="stToast"></div>
+
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-bottom-nav">
+    <div class="mobile-nav-items">
+        <a href="dashboard.html" class="mobile-nav-item">
+            <span class="mobile-nav-icon"><i class="fas fa-tachometer-alt"></i></span>
+            <span class="mobile-nav-text">Dashboard</span>
+        </a>
+        <a href="dataForm.html" class="mobile-nav-item">
+            <span class="mobile-nav-icon"><i class="fas fa-edit"></i></span>
+            <span class="mobile-nav-text">Data Entry</span>
+        </a>
+        <a href="records.html" class="mobile-nav-item">
+            <span class="mobile-nav-icon"><i class="fas fa-database"></i></span>
+            <span class="mobile-nav-text">Records</span>
+        </a>
+        <a href="charts.html" class="mobile-nav-item">
+            <span class="mobile-nav-icon"><i class="fas fa-chart-bar"></i></span>
+            <span class="mobile-nav-text">Charts</span>
+        </a>
+        <a href="users.html" class="mobile-nav-item admin-only">
+            <span class="mobile-nav-icon"><i class="fas fa-users-cog"></i></span>
+            <span class="mobile-nav-text">Users</span>
+        </a>
+    </div>
+</nav>
+
+<!-- Confirmation Modal for Logout -->
+<div id="confirmModal" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 10001; padding: 16px;">
+    <div style="background: white; border-radius: 12px; max-width: 280px; width: 100%; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); animation: modalSlideUp 0.2s ease; overflow: hidden;">
+        <div style="padding: 20px 20px 12px 20px; text-align: center;">
+            <div style="margin-bottom: 8px;">
+                <i class="fas fa-question-circle" style="font-size: 1.6rem; color: #ff7a00; opacity: 0.7;"></i>
+            </div>
+            <h3 style="margin: 0 0 4px 0; color: #1e293b; font-size: 1rem; font-weight: 600;">Confirm Action</h3>
+            <p style="margin: 0; color: #64748b; font-size: 0.8rem; line-height: 1.4;">Are you sure you want to logout?</p>
+        </div>
+        <div style="display: flex; gap: 8px; padding: 4px 20px 20px 20px;">
+            <button id="confirmNoBtn" style="flex: 1; padding: 6px 10px; border-radius: 6px; font-weight: 500; font-size: 0.75rem; cursor: pointer; border: 1.5px solid #ef4444; background: transparent; color: #ef4444;">
+                <i class="fas fa-times"></i> No
+            </button>
+            <button id="confirmYesBtn" style="flex: 1; padding: 6px 10px; border-radius: 6px; font-weight: 500; font-size: 0.75rem; cursor: pointer; border: 1.5px solid #0f7a4a; background: transparent; color: #0f7a4a;">
+                <i class="fas fa-check"></i> Yes
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://opibntxwagnjazpbtxrv.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_UwyTZU3BYj41z0D7beu9Hg_pIZcLeWN';
+let supabaseClient;
+if (typeof window.supabase !== 'undefined' && window.supabase.createClient) supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const AS = window.AppSettings;
+const $ = id => document.getElementById(id);
+const esc = AS.esc;
+const EXPORT_COLUMNS = ['Barangay','Sitio / Purok','Name of Household Head','No. of Household Member/s','Name of Household Member/s','Contact no.','Coordinates','Gender','Birthdate','Age','Stage','FishR & RSBSA','Solo Parenting','Lactating','Pregnant','Persons with Disability (PWD)','Type of Disability','Status','Educational Attainment','College Graduate Course','Employment','Job Title','Overseas Filipino Worker(OFW)','Country','Dog','Cat','Pig','Cow','Carabao','Chicken','Others (Animals)','TUPAD','TUPAD_Date','Local 4Ps','Local 4Ps_Date','National 4Ps','National 4Ps_Date','Local Social Pension','Local Social Pension_Date','National Social Pension','National Social Pension_Date','Solo Parent Assistance','Solo Parent Assistance_Date','Relief Goods','Relief Goods_Date','Cash Subsidy','Cash Subsidy_Date','AICS','AICS_Date','Taal Volcano','Typhoon','Flood','Landslide','Earthquake','Fire','Other Reasons','Inside Assembly Area','Outside Assembly Area','Pick-Up Location','Assembly Area','Family/Relative Host','Host_Contact','Transportation','Structural Damage','Structural Damage Details','Household Injury','Injury Details','Habitability','Habitability Details','Loss of Livelihood','Livelihood Details','Additional Details','Submitted By','Submitted On','Updated By','Updated On'];
+
+let draft = {};          // per field: {label, required, rows:[...]}
+let counts = {};         // per field: {value: n}
+let current = 'disability';
+let sqlReady = true;
+
+function toast(msg, err) { const t = $('stToast'); t.textContent = msg; t.className = 'st-toast' + (err ? ' err' : ''); t.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = 'none', err ? 6000 : 3200); }
+
+/* ---------- draft ---------- */
+function buildDraft() {
+  draft = {};
+  AS.fieldKeys().forEach(k => {
+    const f = AS.field(k);
+    draft[k] = { label: f.label, required: !!f.required,
+      rows: f.options.map(o => ({ orig: o.name, name: o.name, label: o.label || '', cat: o.cat || '', hidden: !!o.hidden, group: o.group || '', special: !!o.special, removed: false, repl: '' })) };
+  });
+}
+function snapshot(k) { return JSON.stringify(draft[k]); }
+let baseline = {};
+function setBaseline() { Object.keys(draft).forEach(k => baseline[k] = snapshot(k)); }
+function isDirty() { return Object.keys(draft).some(k => snapshot(k) !== baseline[k]); }
+function markDirty() { $('stFieldDirty').style.display = isDirty() ? 'inline' : 'none'; Object.keys(draft).forEach(k => { const b = document.querySelector('[data-fk="' + k + '"] small'); if (b) b.textContent = snapshot(k) !== baseline[k] ? 'edited' : ''; }); }
+function cnt(k, row) { return row.orig == null ? 0 : (counts[k] && counts[k][row.orig]) || 0; }
+
+/* ---------- render ---------- */
+function renderList() {
+  $('stFieldList').innerHTML = AS.fieldKeys().map(k => `<button class="st-fbtn${k === current ? ' active' : ''}" data-fk="${k}"><span>${esc(draft[k].label)}</span><small></small></button>`).join('');
+  $('stFieldList').querySelectorAll('.st-fbtn').forEach(b => b.onclick = () => { current = b.dataset.fk; renderList(); renderField(); markDirty(); });
+}
+function renderField() {
+  const k = current, d = draft[k], def = AS.defaults.fields[k];
+  $('stFieldTitle').textContent = d.label;
+  $('stLabel').value = d.label; $('stRequired').checked = d.required;
+  const catList = !!def.catList;
+  $('stCatHead').style.visibility = catList ? 'visible' : 'hidden';
+  const grouped = !!def.grouped;
+  const gsel = $('stNewGroup');
+  if (grouped) {
+    const gs = [...new Set(d.rows.map(r => r.group).filter(Boolean))];
+    gsel.innerHTML = '<option value="">No group</option>' + gs.map(g => `<option>${esc(g)}</option>`).join('');
+    gsel.style.display = '';
+  } else gsel.style.display = 'none';
+  const catOpts = '<option value="">Not counted in the Dashboard table</option>' + def.options.map(o => `<option value="${esc(o.name)}">${esc(o.name)}</option>`).join('');
+  const rowsHtml = [];
+  let lastG = null;
+  d.rows.forEach((r, i) => {
+    if (r.removed) return;
+    if (grouped && r.group !== lastG && r.group) rowsHtml.push(`<div style="font-size:.72rem;font-weight:700;color:#0b5d38;margin:10px 0 0;text-transform:uppercase;letter-spacing:.04em">${esc(r.group)}</div>`);
+    lastG = r.group;
+    rowsHtml.push(`<div class="st-row${r.hidden ? ' hid' : ''}" data-i="${i}">
+      <div class="nm"><input type="text" value="${esc(r.name)}" ${r.special ? 'disabled title="This option opens a “please specify” box and cannot be renamed"' : ''} maxlength="100"></div>
+      <div class="st-count">${r.orig == null ? '<span style="color:#94a3b8">new</span>' : '<b>' + cnt(k, r) + '</b>'}</div>
+      <div>${catList ? `<select class="cat">${catOpts}</select>` : ''}</div>
+      <div class="st-acts">
+        <button class="st-ib up" title="Move up"><i class="fas fa-arrow-up"></i></button>
+        <button class="st-ib down" title="Move down"><i class="fas fa-arrow-down"></i></button>
+        <button class="st-ib hide" title="${r.hidden ? 'Show again on the forms' : 'Hide from new entries'}"><i class="fas fa-eye${r.hidden ? '' : '-slash'}"></i></button>
+        <button class="st-ib danger del" title="Remove" ${r.special ? 'disabled' : ''}><i class="fas fa-trash"></i></button>
+      </div></div>`);
+  });
+  $('stOptRows').innerHTML = rowsHtml.join('');
+  $('stOptRows').querySelectorAll('.st-row').forEach(el => {
+    const i = +el.dataset.i, r = d.rows[i];
+    const inp = el.querySelector('input'); inp.oninput = () => { r.name = inp.value; r.label = ''; markDirty(); };
+    const cs = el.querySelector('select.cat'); if (cs) { cs.value = r.cat || ''; cs.onchange = () => { r.cat = cs.value; markDirty(); }; }
+    el.querySelector('.up').onclick = () => move(i, -1);
+    el.querySelector('.down').onclick = () => move(i, 1);
+    el.querySelector('.hide').onclick = () => { r.hidden = !r.hidden; renderField(); markDirty(); };
+    el.querySelector('.del').onclick = () => removeRow(i);
+  });
+}
+function move(i, dir) {
+  const rows = draft[current].rows; let j = i + dir;
+  while (j >= 0 && j < rows.length && rows[j].removed) j += dir;
+  if (j < 0 || j >= rows.length) return;
+  if (rows[j].special) return;           // "Others" stays last
+  [rows[i], rows[j]] = [rows[j], rows[i]];
+  renderField(); markDirty();
+}
+function removeRow(i) {
+  const k = current, r = draft[k].rows[i], n = cnt(k, r);
+  if (r.orig == null || n === 0) { if (r.orig == null) draft[k].rows.splice(i, 1); else r.removed = true; renderField(); markDirty(); return; }
+  const others = draft[k].rows.filter((x, j) => j !== i && !x.removed && x.name.trim() && !x.special);
+  openConfirm(`Remove “${esc(r.orig)}”`, `<p style="font-size:.85rem;color:#334155;margin:0 0 8px"><b>${n}</b> record(s) use this option. Choose what happens to them:</p>
+    <label class="st-lab">Move those records to</label>
+    <select class="st-inp" id="stRepl">${others.map(o => `<option value="${esc(o.name)}">${esc(o.name)}</option>`).join('')}</select>
+    <p class="st-sub" style="margin-top:10px">Or keep the old value on existing records and only stop offering it on the forms:</p>
+    <button class="st-btn ghost" id="stHideInstead"><i class="fas fa-eye-slash"></i> Hide instead</button>`,
+    'Move records and remove', () => { r.removed = true; r.repl = $('stRepl').value; renderField(); markDirty(); });
+  $('stHideInstead').onclick = () => { r.hidden = true; closeConfirm(); renderField(); markDirty(); };
+}
+
+/* ---------- confirm overlay ---------- */
+let confirmCb = null;
+function openConfirm(title, html, yesText, cb) { $('stCTitle').innerHTML = title; $('stCBody').innerHTML = html; $('stCYes').innerHTML = '<i class="fas fa-check"></i> ' + yesText; confirmCb = cb; $('stCYes').disabled = false; $('stConfirm').classList.add('open'); }
+function closeConfirm() { $('stConfirm').classList.remove('open'); confirmCb = null; }
+$('stCNo').onclick = closeConfirm;
+$('stCYes').onclick = async () => { const cb = confirmCb; if (!cb) return; $('stCYes').disabled = true; try { await cb(); } finally { closeConfirm(); } };
+
+/* ---------- field editing ---------- */
+$('stLabel').oninput = e => { draft[current].label = e.target.value; $('stFieldTitle').textContent = e.target.value || '—'; const b = document.querySelector('[data-fk="' + current + '"] span'); if (b) b.textContent = e.target.value; markDirty(); };
+$('stRequired').onchange = e => { draft[current].required = e.target.checked; markDirty(); };
+$('stAddOpt').onclick = () => {
+  const name = $('stNewOpt').value.trim(); if (!name) return;
+  const rows = draft[current].rows;
+  if (rows.some(r => !r.removed && r.name.trim().toLowerCase() === name.toLowerCase())) { toast('That option already exists.', true); return; }
+  const row = { orig: null, name, label: '', cat: '', hidden: false, group: $('stNewGroup').style.display === 'none' ? '' : $('stNewGroup').value, special: false, removed: false, repl: '' };
+  let at = rows.length; while (at > 0 && rows[at - 1].special) at--;
+  rows.splice(at, 0, row);
+  $('stNewOpt').value = ''; renderField(); markDirty();
+};
+$('stNewOpt').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('stAddOpt').click(); } };
+$('stResetFields').onclick = () => { buildDraft(); setBaseline(); renderList(); renderField(); markDirty(); };
+
+/* ---------- save: compute changes ---------- */
+function plan() {
+  const changes = [], problems = [], summary = [], fields = {};
+  AS.fieldKeys().forEach(k => {
+    const d = draft[k]; const label = d.label.trim() || AS.defaults.fields[k].label;
+    const live = d.rows.filter(r => !r.removed);
+    const origs = new Set(live.filter(r => r.orig != null).map(r => r.orig));
+    const finalRows = [], seen = {};
+    live.forEach(r => {
+      const nm = r.name.trim();
+      if (!nm) { problems.push(label + ': an option has no name.'); return; }
+      const key = nm.toLowerCase();
+      if (r.orig != null && nm !== r.orig) {
+        if (origs.has(nm) && live.some(x => x !== r && x.orig === nm && x.name.trim() !== nm)) problems.push(label + ': “' + nm + '” is the old name of another option that is also being renamed. Rename in two steps.');
+        changes.push({ field: k, from: r.orig, to: nm });
+        summary.push(`${esc(label)}: “${esc(r.orig)}” → “${esc(nm)}” <b>(${cnt(k, r)} records${seen[key] || live.some(x => x !== r && x.name.trim().toLowerCase() === key && x.orig === nm) ? ', merged' : ''})</b>`);
+      }
+      if (seen[key]) { return; }                    // merged into the first row with this name
+      seen[key] = true;
+      const o = { name: nm, cat: r.cat || '' };
+      if (r.label && nm === r.orig) o.label = r.label;
+      if (r.hidden) o.hidden = true; if (r.group) o.group = r.group; if (r.special) o.special = true;
+      finalRows.push(o);
+    });
+    d.rows.filter(r => r.removed && r.orig != null && cnt(k, r) > 0 && r.repl).forEach(r => {
+      changes.push({ field: k, from: r.orig, to: r.repl });
+      summary.push(`${esc(label)}: removing “${esc(r.orig)}” — <b>${cnt(k, r)} records</b> move to “${esc(r.repl)}”`);
+    });
+    if (!finalRows.filter(o => !o.hidden && !o.special).length && finalRows.length === 0) problems.push(label + ': needs at least one option.');
+    if (label !== AS.field(k).label) summary.push(`Field name: “${esc(AS.field(k).label)}” → “${esc(label)}”`);
+    if (!!d.required !== !!AS.field(k).required) summary.push(`${esc(label)}: ${d.required ? 'now required' : 'no longer required'}`);
+    fields[k] = { label, required: !!d.required, options: finalRows };
+  });
+  // a renamed value that is also the target of a removal must not chain; apply removals/renames in the order built
+  return { changes, problems, summary, fields };
+}
+$('stSaveFields').onclick = () => {
+  if (!isDirty()) { toast('No changes to save.'); return; }
+  const p = plan();
+  if (p.problems.length) { toast(p.problems[0], true); return; }
+  const affected = p.changes.length;
+  const list = p.summary.length ? '<ul>' + p.summary.map(s => '<li>' + s + '</li>').join('') + '</ul>' : '<p>Option list, order and visibility will be updated.</p>';
+  openConfirm('Apply these changes?', list + (affected ? '<p class="st-sub">All saved records that use the old values are updated at once. This is written to the audit log and the other admins are notified. To undo a rename, rename it back.</p>' : ''),
+    'Apply', async () => {
+      try {
+        const res = await AS.applyFieldChanges(p.changes, p.fields);
+        toast('Saved' + (res && res.updated ? ' — ' + res.updated + ' records updated' : '') + '.');
+        buildDraft(); await loadCounts(); buildDraft(); setBaseline(); renderList(); renderField(); markDirty(); loadHistory();
+      } catch (e) { console.error(e); toast('Could not save: ' + (e.message || e), true); }
+    });
+};
+
+async function loadCounts() {
+  counts = {};
+  try {
+    await Promise.all(AS.fieldKeys().map(async k => { counts[k] = await AS.counts(k); }));
+    $('stNoSql').style.display = 'none';
+  } catch (e) { sqlReady = false; $('stNoSql').style.display = 'block'; console.warn(e); }
+}
+async function loadHistory() {
+  try {
+    const { data, error } = await supabaseClient.from('audit_logs').select('*').eq('target_table', 'settings').order('created_at', { ascending: false }).limit(15);
+    if (error) throw error;
+    $('stHist').innerHTML = (data && data.length) ? data.map(r => `<div>${esc(r.details)}<time>${esc(r.actor || '')} · ${new Date(r.created_at).toLocaleString('en-PH', { timeZone: 'Asia/Manila' })}</time></div>`).join('') : 'No changes yet.';
+  } catch (e) { $('stHist').textContent = 'No history available yet.'; }
+}
+
+/* ---------- other tabs ---------- */
+function fillOthers() {
+  const r = AS.get('rules').duplicate, s = AS.get('security'), c = AS.get('columns');
+  $('rDupOn').checked = r.enabled; $('rDupMode').value = r.mode; $('rDupName').checked = r.byNameBirth; $('rDupContact').checked = r.byContact;
+  $('sIdle').value = s.staffIdleMinutes; $('sGuestOn').checked = s.guestEnabled; $('sGuestIdle').value = s.guestIdleMinutes; $('sPwMin').value = s.passwordMinLength; $('sTempLen').value = s.tempPasswordLength;
+  const hide = new Set(c.exportHide || []);
+  $('stCols').innerHTML = EXPORT_COLUMNS.map((n, i) => `<label><input type="checkbox" data-col="${esc(n)}" ${hide.has(n) ? '' : 'checked'} ${i < 3 ? 'disabled' : ''}> ${esc(n)}</label>`).join('');
+}
+async function saveGroup(group, value, okMsg) {
+  try { await AS.save(group, value); toast(okMsg || 'Saved.'); } catch (e) { toast('Could not save: ' + (e.message || e), true); }
+}
+const num = (id, lo, hi, name) => { const v = parseInt($(id).value, 10); if (isNaN(v) || v < lo || v > hi) { toast(name + ' must be between ' + lo + ' and ' + hi + '.', true); return null; } return v; };
+$('stSaveRules').onclick = () => saveGroup('rules', { duplicate: { enabled: $('rDupOn').checked, mode: $('rDupMode').value, byNameBirth: $('rDupName').checked, byContact: $('rDupContact').checked } });
+$('stSaveSec').onclick = () => {
+  let idle = parseInt($('sIdle').value, 10); if (isNaN(idle) || idle < 0 || idle > 480 || (idle > 0 && idle < 5)) { toast('Staff logout must be 0 (never) or between 5 and 480 minutes.', true); return; }
+  const gi = num('sGuestIdle', 5, 240, 'Guest logout'); if (gi == null) return;
+  const pw = num('sPwMin', 6, 32, 'Minimum password length'); if (pw == null) return;
+  const tl = num('sTempLen', 8, 32, 'Temporary password length'); if (tl == null) return;
+  saveGroup('security', { staffIdleMinutes: idle, guestEnabled: $('sGuestOn').checked, guestIdleMinutes: gi, passwordMinLength: pw, tempPasswordLength: tl });
+};
+$('stSaveCols').onclick = () => saveGroup('columns', { exportHide: [...document.querySelectorAll('#stCols input:not(:checked)')].map(i => i.dataset.col) });
+
+/* ---------- tabs, page shell ---------- */
+document.querySelectorAll('.st-tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.st-tab').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('.st-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + b.dataset.pane));
+});
+
+async function performLogout() {
+  const sid = localStorage.getItem('sessionId');
+  if (sid && supabaseClient) { try { await supabaseClient.from('user_sessions').update({ is_active: false, terminated_at: new Date().toISOString() }).eq('session_id', sid); } catch (e) {} }
+  localStorage.clear(); sessionStorage.clear();
+  window.location.replace('index.html?logout=' + Date.now());
+}
+
+/* =================== ADDED FIELDS =================== */
+const BUILTIN = {
+  basic: ['Barangay', 'Sitio / Purok', 'Full Name', 'Contact no.', 'Gender', 'Birthdate', 'Age / Age Category', 'Solo Parenting, Lactating, Pregnant', 'PWD and Type of Disability'],
+  education: ['Educational Attainment', 'College Graduate Course', 'Employment', 'Job Title', 'OFW', 'Country'],
+  health: ['Health Status(es) – Cough and colds … Others (Specify)'],
+  transport: ['Reason for Displacement', 'Assembly Area (inside / outside)', 'Pick-Up Location', 'Transportation', 'Family/Relative Host']
+};
+const WHO_TXT = { both: 'Head and members', head: 'Household head only', member: 'Members only' };
+const TYPE_TXT = { text: 'Text', number: 'Number', date: 'Date', dropdown: 'Dropdown', yesno: 'Yes / No' };
+let cfAll = [], cfEdit = null; // cfEdit: null (closed) | {id|null}
+function secTitle(k) { const x = AS.sections.find(z => z.key === k); return x ? x.title : k; }
+function cfSave(list, ev) { return AS.saveCustomFields(list, ev).then(() => { cfAll = AS.customAll(); renderCf(); }); }
+function cfErr(e) { const m = String((e && e.message) || e); if (/app_save_custom_fields|app_delete_custom_field|app_custom_field_usage/.test(m) && /not exist|schema cache|Could not find/i.test(m)) { $('stNoSql12').style.display = 'block'; toast('Run sql/12-custom-fields.sql first', true); } else toast(m, true); }
+
+function renderCf() {
+  cfAll = AS.customAll();
+  const box = $('cfList');
+  if (!cfAll.length) { box.innerHTML = '<p class="st-sub" style="margin:0">No added fields yet. Click <b>Add a field</b> to create one.</p>'; return; }
+  const bySec = {};
+  cfAll.slice().sort((a, b) => (a.order || 0) - (b.order || 0)).forEach(f => (bySec[f.section] = bySec[f.section] || []).push(f));
+  box.innerHTML = AS.sections.filter(sx => bySec[sx.key]).map(sx => '<div style="margin-top:10px"><div class="st-lab" style="color:#0b5d38"><i class="fas fa-layer-group"></i> ' + esc(sx.title) + '</div>' +
+    bySec[sx.key].map((f, i, arr) => '<div class="cf-item' + (f.hidden ? ' off' : '') + '"><div class="cf-nm"><b>' + esc(f.label) + '</b>' +
+      '<span class="cf-pill ' + (f.hidden ? 'off' : 'on') + '">' + (f.hidden ? 'Hidden' : 'Showing') + '</span>' + (f.required ? '<span class="cf-pill" style="background:#fee2e2;color:#b91c1c">Required</span>' : '') +
+      '<div class="cf-meta">' + esc(WHO_TXT[f.who] || f.who) + ' · ' + esc(TYPE_TXT[f.type] || f.type) + (f.type === 'dropdown' ? ' · ' + (f.options || []).length + ' options' : '') + '</div></div>' +
+      '<div class="st-acts">' +
+      '<button class="st-ib" title="Move up" data-a="up" data-id="' + f.id + '"' + (i === 0 ? ' disabled' : '') + '><i class="fas fa-arrow-up"></i></button>' +
+      '<button class="st-ib" title="Move down" data-a="down" data-id="' + f.id + '"' + (i === arr.length - 1 ? ' disabled' : '') + '><i class="fas fa-arrow-down"></i></button>' +
+      '<button class="st-ib" title="Edit" data-a="edit" data-id="' + f.id + '"><i class="fas fa-pen"></i></button>' +
+      '<button class="st-ib" title="' + (f.hidden ? 'Show again' : 'Hide from forms') + '" data-a="toggle" data-id="' + f.id + '"><i class="fas fa-' + (f.hidden ? 'eye' : 'eye-slash') + '"></i></button>' +
+      (f.hidden ? '<button class="st-ib danger" title="Delete permanently" data-a="del" data-id="' + f.id + '"><i class="fas fa-trash"></i></button>' : '') +
+      '</div></div>').join('') + '</div>').join('');
+}
+function renderPreview() {
+  const sec = $('cfSection').value, who = $('cfWho').value, label = $('cfLabel').value.trim() || 'New field', tag = $('cfTag').checked, req = $('cfReq').checked;
+  const type = $('cfType').value;
+  const where = who === 'both' ? 'Head step and every Member panel' : (who === 'head' ? 'Head step' : 'Member panel');
+  const others = cfAll.filter(f => f.section === sec && !f.hidden && f.id !== (cfEdit && cfEdit.id) && (f.who === 'both' || who === 'both' || f.who === who));
+  const ph = type === 'dropdown' ? 'Select…' : type === 'yesno' ? 'Select… (Yes / No)' : type === 'date' ? 'mm/dd/yyyy' : type === 'number' ? '0' : 'Type here…';
+  $('cfPreview').innerHTML = '<div class="p-path">Data Entry &amp; Records &rsaquo; ' + esc(where) + ' &rsaquo; <b>' + esc(secTitle(sec)) + '</b></div>' +
+    '<div class="p-sec"><h4>' + esc(secTitle(sec)) + '</h4>' + (BUILTIN[sec] || []).map(t => '<div class="p-old">' + esc(t) + '</div>').join('') +
+    others.map(f => '<div class="p-old" style="border-style:solid">' + esc(f.label) + ' <span style="font-size:.62rem">(added)</span></div>').join('') +
+    '<div class="p-new"><b>' + esc(label) + '</b>' + (req ? '<span style="color:#dc2626">*</span>' : '') + (tag ? '<span class="t">Added by admin</span>' : '') + '<div class="i">' + esc(ph) + '</div></div></div>';
+}
+function openCfForm(id) {
+  const f = id ? cfAll.find(x => x.id === id) : null;
+  cfEdit = { id: id || null };
+  $('cfFormCard').style.display = 'block'; $('cfFormTitle').textContent = f ? 'Edit field' : 'Add a field';
+  $('cfSection').innerHTML = AS.sections.map(x => '<option value="' + x.key + '">' + esc(x.title) + '</option>').join('');
+  $('cfLabel').value = f ? f.label : ''; $('cfWho').value = f ? f.who : 'both'; $('cfSection').value = f ? f.section : 'basic';
+  $('cfType').value = f ? f.type : 'text'; $('cfType').disabled = !!f; $('cfTypeNote').textContent = f ? 'The type cannot be changed after the field is created.' : '';
+  $('cfOpts').value = f && f.options ? f.options.map(o => typeof o === 'string' ? o : o.name).join('\n') : '';
+  $('cfReq').checked = !!(f && f.required); $('cfTag').checked = f ? f.tag !== false : true;
+  syncType(); renderPreview(); $('cfFormCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('cfLabel').focus();
+}
+function syncType() { $('cfOptWrap').style.display = $('cfType').value === 'dropdown' ? '' : 'none'; }
+['cfLabel', 'cfWho', 'cfSection', 'cfType', 'cfReq', 'cfTag'].forEach(i => { $(i).addEventListener('input', () => { syncType(); renderPreview(); }); $(i).addEventListener('change', () => { syncType(); renderPreview(); }); });
+$('cfNew').onclick = () => openCfForm(null);
+$('cfCancel').onclick = () => { $('cfFormCard').style.display = 'none'; cfEdit = null; };
+$('cfSave').onclick = async () => {
+  const label = $('cfLabel').value.trim(); if (!label) { toast('Please type the field name', true); return; }
+  const type = $('cfType').value;
+  let options = [];
+  if (type === 'dropdown') {
+    options = [...new Set($('cfOpts').value.split('\n').map(x => x.trim()).filter(Boolean))];
+    if (options.length < 2) { toast('A dropdown needs at least 2 options', true); return; }
+  }
+  const dupe = cfAll.find(f => f.id !== (cfEdit && cfEdit.id) && f.label.toLowerCase() === label.toLowerCase() && f.section === $('cfSection').value && !f.hidden);
+  if (dupe) { toast('A field with that name already exists in this section', true); return; }
+  const list = AS.customAll(); let ev;
+  const data = { label, who: $('cfWho').value, section: $('cfSection').value, type, options, required: $('cfReq').checked, tag: $('cfTag').checked };
+  const whoTxt = WHO_TXT[data.who].toLowerCase();
+  if (cfEdit.id) {
+    const f = list.find(x => x.id === cfEdit.id), old = f.label, oldSec = f.section;
+    Object.assign(f, data, { type: f.type });
+    if (oldSec !== data.section) f.order = Math.max(0, ...list.map(x => x.order || 0)) + 1;
+    ev = { action: 'field_changed', text: 'Changed the field "' + old + '"' + (old !== label ? ' (now "' + label + '")' : '') + ' in ' + secTitle(data.section) + ' (' + whoTxt + ')' };
+  } else {
+    list.push(Object.assign({ id: 'cf_' + Math.random().toString(36).slice(2, 8), hidden: false, order: Math.max(0, ...list.map(x => x.order || 0)) + 1, created: new Date().toISOString() }, data));
+    ev = { action: 'field_added', text: 'Added the field "' + label + '" to ' + secTitle(data.section) + ' (' + whoTxt + ')' };
+  }
+  $('cfSave').disabled = true;
+  try { await cfSave(list, ev); toast(cfEdit.id ? 'Field updated' : 'Field added'); $('cfFormCard').style.display = 'none'; cfEdit = null; } catch (e) { cfErr(e); }
+  $('cfSave').disabled = false;
+};
+$('cfList').addEventListener('click', async ev => {
+  const b = ev.target.closest('button[data-a]'); if (!b || b.disabled) return;
+  const id = b.dataset.id, a = b.dataset.a, list = AS.customAll(), f = list.find(x => x.id === id); if (!f) return;
+  try {
+    if (a === 'edit') return openCfForm(id);
+    if (a === 'del') return openDelete(f);
+    if (a === 'toggle') {
+      f.hidden = !f.hidden;
+      await cfSave(list, { action: f.hidden ? 'field_removed' : 'field_changed', text: (f.hidden ? 'Hid' : 'Showed again') + ' the field "' + f.label + '" (' + secTitle(f.section) + ')' });
+      toast(f.hidden ? 'Hidden from the forms. Saved answers are kept.' : 'Showing in the forms again'); return;
+    }
+    if (a === 'up' || a === 'down') {
+      const sib = list.filter(x => x.section === f.section).sort((p, q) => (p.order || 0) - (q.order || 0));
+      const i = sib.findIndex(x => x.id === id), j = a === 'up' ? i - 1 : i + 1; if (j < 0 || j >= sib.length) return;
+      sib.forEach((x, n) => x.order = n + 1);
+      const t = sib[i].order; sib[i].order = sib[j].order; sib[j].order = t;
+      await cfSave(list, { action: 'field_changed', text: 'Moved the field "' + f.label + '" ' + a + ' in ' + secTitle(f.section) });
+    }
+  } catch (e) { cfErr(e); }
+});
+
+/* delete forever */
+let delField = null;
+async function openDelete(f) {
+  delField = f; $('cfDelType').value = ''; $('cfDelYes').disabled = true;
+  $('cfDelBody').innerHTML = '<p class="st-sub">Checking how many records have an answer…</p>';
+  $('cfDelLab').textContent = 'Type the field name to confirm:  ' + f.label;
+  $('cfDel').classList.add('open');
+  let n = 0; try { n = await AS.customUsage(f.id); } catch (e) { cfErr(e); }
+  $('cfDelBody').innerHTML = '<p style="font-size:.86rem;color:#334155;line-height:1.5"><b>' + esc(f.label) + '</b> has answers in <b>' + n + '</b> record' + (n === 1 ? '' : 's') + '. Deleting erases all of them <b>for good</b> and cannot be undone. Staff will no longer see the field. Download the answers first if you may need them.</p>';
+  delField.n = n;
+}
+$('cfDelType').addEventListener('input', () => { $('cfDelYes').disabled = !delField || $('cfDelType').value.trim().toLowerCase() !== delField.label.toLowerCase(); });
+$('cfDelNo').onclick = () => { $('cfDel').classList.remove('open'); delField = null; };
+$('cfDelYes').onclick = async () => {
+  if (!delField) return; $('cfDelYes').disabled = true;
+  try { const r = await AS.deleteCustomField(delField.id, delField.label); toast('Field deleted (' + ((r && r.erased) || 0) + ' answers erased)'); $('cfDel').classList.remove('open'); delField = null; renderCf(); } catch (e) { cfErr(e); }
+};
+$('cfDelDl').onclick = async () => {
+  if (!delField) return; const f = delField, btn = $('cfDelDl'); btn.disabled = true;
+  try {
+    let rows = [], from = 0;
+    for (;;) {
+      const r = await supabaseClient.from('persons').select('household_id,name,person_type,custom_data').not('custom_data->>' + f.id, 'is', null).order('id').range(from, from + 999);
+      if (r.error) throw r.error; rows = rows.concat(r.data || []); if (!r.data || r.data.length < 1000) break; from += 1000;
+    }
+    const ids = [...new Set(rows.map(x => x.household_id))], hh = {};
+    for (let i = 0; i < ids.length; i += 100) {
+      const r = await supabaseClient.from('households').select('id,data_id,barangay,head_name').in('id', ids.slice(i, i + 100)); if (r.error) throw r.error;
+      (r.data || []).forEach(h => hh[h.id] = h);
+    }
+    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const lines = [['Data ID', 'Barangay', 'Household Head', 'Person', 'Type', f.label].map(q).join(',')];
+    rows.forEach(p => { const h = hh[p.household_id] || {}; lines.push([h.data_id, h.barangay, h.head_name, p.name, p.person_type, p.custom_data[f.id]].map(q).join(',')); });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'answers-' + f.label.replace(/[^\w]+/g, '-') + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+    toast('Downloaded ' + rows.length + ' answers');
+  } catch (e) { cfErr(e); }
+  btn.disabled = false;
+};
+
+document.addEventListener('appsettings:notifyfail', e => { const m = String(e.detail || ''); setTimeout(() => toast('Saved, but the alert to other admins failed: ' + (/not exist|schema cache|Could not find/i.test(m) ? 'run sql/14-admin-alert-rpc.sql in Supabase' : m), true), 1200); });
+
+$('stNotifCheck').onclick = async () => {
+  const out = $('stNotifOut'), btn = $('stNotifCheck'); btn.disabled = true; out.innerHTML = 'Checking…';
+  try {
+    const r = await supabaseClient.rpc('app_notification_check'); if (r.error) throw r.error; const d = r.data || {};
+    const ok = (b, good, bad) => '<div>' + (b ? '<span style="color:#15803d">✔</span> ' + good : '<span style="color:#b91c1c">✘</span> <b>' + bad + '</b>') + '</div>';
+    const bad = (d.staff || []).filter(x => !x.matches_records);
+    out.innerHTML =
+      ok(d.audience_column, 'Alert type column exists', 'Alert column missing: run sql/14') +
+      ok(d.policy, 'Visibility rule exists', 'Visibility rule missing: run sql/15') +
+      ok(d.household_trigger, 'Household changes create notifications', 'Household trigger missing: run sql/15') +
+      ok(Number(d.child_triggers) > 0, 'Member / assistance changes create notifications (' + d.child_triggers + ' tables)', 'Member triggers missing: run sql/15') +
+      ok(d.realtime, 'Live updates are on', 'Live updates are off (notifications still arrive within 15 seconds)') +
+      '<div style="margin-top:8px"><b>Staff and the barangay they are assigned to</b></div>' +
+      ((d.staff || []).length ? (d.staff || []).map(x => '<div>' + (x.matches_records ? '✔' : '✘') + ' ' + esc(x.name) + ' — ' + esc(x.barangay || 'All barangays') + (x.matches_records ? '' : ' <b style="color:#b91c1c">(no household has this barangay name)</b>') + '</div>').join('') : '<div>No staff accounts found.</div>') +
+      (bad.length ? '<div style="margin-top:4px;color:#b91c1c">A staff member whose barangay name differs from the households\' barangay name will never see those alerts. Fix the name in User Management.</div>' : '') +
+      '<div style="margin-top:8px"><b>Notifications in the last 24 hours</b></div>' +
+      ((d.last_24h || []).length ? (d.last_24h || []).map(x => '<div>' + esc(x.barangay) + ' (' + esc(x.audience) + '): ' + x.n + '</div>').join('') : '<div>None. Edit a household with a staff account, then check again. If it stays empty, the notification trigger is not firing: run sql/15.</div>') +
+      '<div style="margin-top:8px"><b>Latest 5</b></div>' + ((d.latest || []).length ? (d.latest || []).map(x => '<div>' + new Date(x.created_at).toLocaleString() + ' · ' + esc(x.action) + ' · ' + esc(x.barangay || 'admin alert') + ' · ' + esc(x.actor_name || '') + '</div>').join('') : '<div>None</div>');
+  } catch (e) { out.innerHTML = '<span style="color:#b91c1c">' + (/not exist|schema cache|Could not find/i.test(String(e.message)) ? 'Run sql/15-staff-notifications-repair.sql in Supabase first, then press the button again.' : esc(e.message || e)) + '</span>'; }
+  btn.disabled = false;
+};
+
+window.addEventListener('beforeunload', e => { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+window.addEventListener('DOMContentLoaded', async () => {
+  const loggedIn = localStorage.getItem('loggedIn') === 'true';
+  const isGuest = localStorage.getItem('isGuest') === 'true';
+  const role = String(localStorage.getItem('userRole') || '').toLowerCase();
+  if (isGuest) { window.location.replace('dashboard.html'); return; }
+  if (!loggedIn) { window.location.href = 'index.html?session=expired'; return; }
+  if (role !== 'admin') { window.location.replace('dashboard.html'); return; }
+  const name = (localStorage.getItem('staffName') || localStorage.getItem('username') || 'User').trim() || 'User';
+  $('userFullname').innerText = name; $('userRole').innerText = 'Admin';
+  const av = $('userAvatar'); if (av) av.textContent = name.charAt(0).toUpperCase();
+  document.querySelectorAll('.admin-only').forEach(i => { i.classList.add('admin-visible'); i.style.display = i.tagName === 'LI' ? 'block' : ''; });
+  const ub = $('userBtn'), ud = $('userDropdown');
+  if (ub && ud) { ub.addEventListener('click', e => { e.stopPropagation(); ud.classList.toggle('active'); }); document.addEventListener('click', () => ud.classList.remove('active')); }
+  const lb = $('logoutBtn'); if (lb) lb.addEventListener('click', e => { e.preventDefault(); $('confirmModal').style.display = 'flex'; });
+  $('confirmNoBtn').onclick = () => $('confirmModal').style.display = 'none';
+  $('confirmYesBtn').onclick = () => { $('confirmModal').style.display = 'none'; performLogout(); };
+
+  await new Promise(res => AS.ready(res));
+  await AS.reload();
+  buildDraft(); await loadCounts(); buildDraft(); setBaseline();
+  renderList(); renderField(); markDirty(); fillOthers(); loadHistory(); renderCf();
+});
+</script>
+<link rel="stylesheet" href="css/mobile-nav.css">
+<script src="js/mobile-nav.js"></script>
+<link rel="stylesheet" href="css/sidebar-glass.css">
+</body>
+</html>

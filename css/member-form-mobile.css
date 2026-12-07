@@ -1,0 +1,46 @@
+/* Member / edit panels on phones: solid background, sticky green header + action bar, tidy spacing */
+@media (max-width: 768px) {
+  html body .member-panel {
+    background: #f4f7f5 !important; width: 100% !important; max-width: 100% !important;
+    height: 100vh; height: 100dvh; padding: 0 !important;
+    overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; box-shadow: none !important;
+    display: flex; flex-direction: column;
+  }
+  html body .member-panel .panel-header {
+    position: sticky; top: 0; z-index: 20; flex: 0 0 auto;
+    display: flex; align-items: center; gap: 12px; margin: 0 !important;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px !important;
+    background: linear-gradient(90deg, #0f7a4a, #34b78f); box-shadow: 0 4px 12px rgba(15, 122, 74, .25);
+  }
+  html body .member-panel .panel-header h3 { color: #fff !important; font-size: 1rem !important; font-weight: 700; margin: 0; flex: 1; min-width: 0; }
+  html body .member-panel .panel-header .btn {
+    width: 38px; height: 38px; min-width: 0 !important; padding: 0 !important; border-radius: 50% !important; flex: 0 0 auto;
+    background: rgba(255, 255, 255, .2) !important; color: #fff !important; border: 1px solid rgba(255, 255, 255, .45) !important;
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: none !important;
+  }
+  html body .member-panel .panel-body { padding: 12px 12px 4px !important; margin: 0 !important; flex: 1 0 auto; }
+  html body .member-panel .edit-card {
+    background: #fff !important; border: 1px solid #e3ebe7 !important; border-radius: 16px !important;
+    box-shadow: 0 2px 10px rgba(15, 60, 40, .06) !important; padding: 14px !important; margin: 0 0 12px !important;
+  }
+  /* checkbox / radio rows: no huge gaps */
+  html body .member-panel [class*="checkbox-item"],
+  html body .member-panel .gov-checkbox-with-date { margin: 0 !important; min-height: 0 !important; padding: 7px 0 !important; }
+  html body .member-panel .checkbox-item1 label { margin: 0 !important; padding: 0 !important; line-height: 1.35; }
+  html body .member-panel [class*="checkbox-container"],
+  html body .member-panel [class*="checkbox-group"],
+  html body .member-panel [class*="checkbox-grid"] { gap: 0 !important; row-gap: 0 !important; }
+  html body .member-panel .radio-line { gap: 14px !important; flex-wrap: wrap; }
+  html body .member-panel .form-grid { gap: 12px !important; }
+  html body .member-panel input[type="checkbox"], html body .member-panel input[type="radio"] { width: 20px !important; height: 20px !important; flex: 0 0 auto; margin: 0 8px 0 0 !important; padding: 0 !important; }
+
+  /* action buttons stay reachable at the bottom */
+  html body .member-panel .panel-actions {
+    position: sticky; bottom: 0; z-index: 15; flex: 0 0 auto;
+    display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 10px; margin: 12px 0 0 !important;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    background: #fff; border-top: 1px solid #e3ebe7; box-shadow: 0 -6px 16px rgba(15, 60, 40, .08);
+  }
+  html body .member-panel .panel-actions .btn,
+  html body .member-panel .panel-actions button { flex: 1 1 0; min-width: 0 !important; padding: 11px 8px !important; }
+}

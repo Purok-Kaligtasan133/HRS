@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>@media (min-width:769px) and (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval'; connect-src *;">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<script src="js/security.js"></script>
+<script src="js/app-settings.js"></script>
+    <title>Login — Purok Kaligtasan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #0f7a4a;
+            --secondary-green: #34b78f;
+            --accent-orange: #ff7a00;
+            --light-green: #e9f7f2;
+            --dark-green: #0a5c38;
+            --light-gray: #f8faf9;
+            --medium-gray: #e1e8e5;
+            --text-dark: #1e2e28;
+            --text-light: #6b6f6b;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(6, 30, 20, 0.1);
+            --shadow-light: 0 4px 12px rgba(6, 30, 20, 0.05);
+            --radius: 16px;
+            --radius-sm: 8px;
+        }
+        .guest-login-btn {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        .guest-login-btn:hover {
+            background: var(--light-green);
+            transform: translateY(-2px);
+        }
+        .guest-login-btn:active {
+            transform: translateY(0);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--light-green) 0%, #f0f9f5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .bg-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(15, 122, 74, 0.05);
+        }
+        .circle-1 { width: 200px; height: 200px; top: -100px; right: -100px; }
+        .circle-2 { width: 150px; height: 150px; bottom: -75px; left: -75px; background: rgba(255, 122, 0, 0.05); }
+        .circle-3 { width: 100px; height: 100px; top: 50%; left: 10%; background: rgba(52, 183, 143, 0.05); }
+
+        .login-container {
+            width: 100%;
+            max-width: 380px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            animation: fadeIn 0.6s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            padding: 24px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .logo-circle {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 12px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        .logo-circle img { width: 90px; height: 90px; }
+        .header-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.5px; }
+        .header-subtitle { font-size: 0.9rem; opacity: 0.9; font-weight: 500; }
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-orange);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .login-form-container {
+            padding: 20px 24px;
+        }
+        .form-title {
+            color: var(--text-dark);
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+            font-weight: 650;
+        }
+        .form-subtitle {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-bottom: 9px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .input-with-icon {
+            position: relative;
+            display: block;
+            width: 100%;
+        }
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 1rem;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .form-input {
+            width: 100%;
+            padding: 14px 40px 14px 42px;
+            border: 2px solid var(--medium-gray);
+            border-radius: var(--radius-sm);
+            font-size: 16px;
+            color: var(--text-dark);
+            background: var(--white);
+            transition: all 0.3s ease;
+            -webkit-appearance: none;
+            appearance: none;
+            line-height: 1.5;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 0;
+        }
+        @media screen and (max-width: 768px) {
+            .form-input { font-size: 16px !important; transform: scale(1); transform-origin: left center; }
+            .form-input:focus { font-size: 16px !important; }
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(15, 122, 74, 0.1);
+            transform: scale(1);
+        }
+        .form-input::placeholder { color: #a0a8a4; }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 8px;
+            -webkit-tap-highlight-color: rgba(15, 122, 74, 0.3);
+            touch-action: manipulation;
+            position: relative;
+            box-sizing: border-box;
+        }
+        .login-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(15, 122, 74, 0.25); }
+        .login-btn:active { transform: translateY(0); }
+        .login-btn i { font-size: 1rem; }
+
+        .login-footer {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--medium-gray);
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+        .footer-note { margin-top: 6px; font-size: 0.75rem; opacity: 0.8; }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 6px;
+            -webkit-tap-highlight-color: transparent;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            box-sizing: border-box;
+        }
+        .password-toggle i { pointer-events: none; }
+
+        .btn-loading .btn-text { visibility: hidden; }
+        .btn-loading::after {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 480px) {
+            .login-container { max-width: 100%; margin: 0 15px; }
+            .login-header { padding: 20px 16px; }
+            .login-form-container { padding: 24px 16px; }
+            .header-title { font-size: 1.3rem; }
+            .circle-1, .circle-2, .circle-3 { display: none; }
+            .form-input { padding: 14px 38px 14px 40px; }
+        }
+        @supports (-webkit-touch-callout: none) {
+            body { min-height: -webkit-fill-available; }
+            .form-input { font-size: 16px !important; line-height: 1.5; }
+            .login-container { max-height: -webkit-fill-available; }
+        }
+        @media (max-height: 500px) and (orientation: landscape) {
+            body { align-items: flex-start; padding: 10px; }
+            .login-container { margin: 10px auto; max-width: 90%; }
+            .login-header { padding: 15px 16px; }
+            .login-form-container { padding: 20px 16px; }
+        }
+        @media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+            .login-container { max-width: 400px; }
+        }
+        @media screen and (max-width: 767px) {
+            input, select, textarea { font-size: 16px !important; }
+        }
+        @media screen and (-webkit-min-device-pixel-ratio:0) { 
+            select, textarea, input { font-size: 16px !important; }
+        }
+    </style>
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/page-transition.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f7a4a">
+<script src="js/offline.js"></script>
+</head>
+<body>
+    <div class="bg-pattern">
+        <div class="bg-circle circle-1"></div>
+        <div class="bg-circle circle-2"></div>
+        <div class="bg-circle circle-3"></div>
+    </div>
+
+    <!-- Login container -->
+    <div class="login-container">
+        <div class="login-header">
+            <div class="badge">SECURE LOGIN</div>
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <img src="assets/MDRRMO Logo.png" alt="MDRRMO Logo">
+                </div>
+                <h1 class="header-title">PUROK KALIGTASAN 133</h1>
+                <p class="header-subtitle">MDRRMO Alitagtag – Household Records System</p>
+            </div>
+        </div>
+
+        <div class="login-form-container">
+            <h2 class="form-title">Welcome Back</h2>
+            <p class="form-subtitle">Please enter your credentials to access the system</p>
+
+            <div id="loginError" style="display:none;"></div>
+            <p id="statusText"></p>
+
+            <form id="loginForm" autocomplete="on">
+                <div class="form-group">
+                    <label for="username" class="form-label">Username</label>
+                    <div class="input-with-icon">
+                        <i class="input-icon fas fa-user"></i>
+                        <input type="text" id="username" class="form-input" placeholder="username@alitagtag.pk133" required
+                               autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="input-with-icon">
+                        <i class="input-icon fas fa-lock"></i>
+                        <input type="password" id="password" class="form-input" placeholder="Enter your password" required
+                               autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+                        <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+<button type="submit" class="login-btn" id="loginButton">
+    <i class="fas fa-sign-in-alt"></i>
+    <span class="btn-text">Login</span>
+</button>
+                <div style="margin-top: 15px; text-align: center;">
+                    <button type="button" id="guestLoginBtn" class="guest-login-btn">
+                        <i class="fas fa-user-guest"></i>
+                        <span>Continue as Guest</span>
+                    </button>
+                    <p style="margin-top: 8px; font-size: 0.75rem; color: var(--text-light);">
+                        Guests see dashboard totals only (no names or personal details). The session ends after 30 minutes of inactivity.
+                    </p>
+                </div>
+            </form>
+
+            <div id="installApp" style="display:none; margin-top:14px; text-align:center;">
+                <button type="button" id="installAppBtn" style="border:1px solid #bfe3cf; background:#e8f5ee; color:#0b5d38; border-radius:10px; padding:8px 14px; font-weight:600; font-size:.82rem; cursor:pointer;">
+                    <i class="fas fa-download"></i> Install app (works offline)
+                </button>
+                <a id="apkLink" href="downloads/alitagtag.apk" download="alitagtag.apk" style="display:none; margin-top:8px; border:1px solid #0f7a4a; background:linear-gradient(90deg,#0f7a4a,#34b78f); color:#fff; border-radius:10px; padding:8px 14px; font-weight:600; font-size:.82rem; text-decoration:none;">
+                    <i class="fab fa-android"></i> Download Android app (APK)
+                </a>
+                <p id="installHelp" style="display:none; margin:8px 0 0; font-size:.75rem; color:var(--text-light); line-height:1.5;"></p>
+            </div>
+
+            <div class="login-footer">
+                <p><i class="fas fa-shield-alt" style="margin-right: 6px;"></i> Authorized Personnel Only</p>
+                <p class="footer-note">Unauthorized access is strictly prohibited</p>
+            </div>
+        </div>
+    </div>
+
+<!-- MODAL 1: Force Logout Request with Take Over Button -->
+<div id="forceLogoutModal" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 10000; padding: 16px;">
+    <div style="background: white; border-radius: 12px; max-width: 340px; width: 100%; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); animation: modalSlideUp 0.2s ease; overflow: hidden;">
+        <div style="padding: 20px 20px 12px 20px; text-align: center;">
+            <div style="margin-bottom: 8px;">
+                <i class="fas fa-exclamation-triangle" style="font-size: 1.6rem; color: #ff7a00; opacity: 0.7;"></i>
+            </div>
+            <h3 style="margin: 0 0 4px 0; color: #1e293b; font-size: 1rem; font-weight: 600;">Active Session Detected</h3>
+            <p style="margin: 0 0 8px 0; color: #64748b; font-size: 0.8rem; line-height: 1.4;">
+                This account is already logged in on another device.
+            </p>
+            <div style="background: #fff8e1; padding: 8px; border-radius: 8px; margin-top: 8px;">
+                <p style="margin: 0; font-size: 0.7rem; color: #ff7a00;">
+                    <i class="fas fa-info-circle"></i> 
+                    <strong>Take Over:</strong> Immediate logout of other device<br>
+                    <strong>Request:</strong> Ask other device to logout (30 sec)
+                </p>
+            </div>
+        </div>
+        <div style="display: flex; gap: 8px; padding: 4px 20px 20px 20px;">
+            <button id="denyForceLogoutBtn" style="flex: 1; padding: 8px 10px; border-radius: 6px; font-weight: 500; font-size: 0.75rem; cursor: pointer; border: 1.5px solid #ef4444; background: transparent; color: #ef4444; white-space: nowrap;">
+                <i class="fas fa-times"></i> Cancel
+            </button>
+            <button id="takeOverBtn" style="flex: 1; padding: 8px 10px; border-radius: 6px; font-weight: 500; font-size: 0.75rem; cursor: pointer; border: 1.5px solid #ff7a00; background: #ff7a00; color: white; white-space: nowrap;">
+                <i class="fas fa-exchange-alt"></i> Take Over
+            </button>
+            <button id="allowForceLogoutBtn" style="flex: 1; padding: 8px 10px; border-radius: 6px; font-weight: 500; font-size: 0.75rem; cursor: pointer; border: 1.5px solid #0f7a4a; background: transparent; color: #0f7a4a; white-space: nowrap;">
+                <i class="fas fa-paper-plane"></i> Request
+            </button>
+        </div>
+    </div>
+</div>
+
+    <!-- MODAL 2: Waiting for Approval (Device B) -->
+    <div id="waitingModal" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 10000; padding: 16px;">
+        <div style="background: white; border-radius: 12px; max-width: 280px; width: 100%; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1), 0 3px 8px rgba(0, 0, 0, 0.05); animation: modalSlideUp 0.2s ease; overflow: hidden;">
+            <div style="padding: 20px 20px 12px 20px; text-align: center;">
+                <div style="margin-bottom: 8px;">
+                    <i class="fas fa-clock" style="font-size: 1.6rem; color: #ff7a00; opacity: 0.7;"></i>
+                </div>
+                <h3 style="margin: 0 0 4px 0; color: #1e293b; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em;">Waiting for Approval</h3>
+                <p style="margin: 0 0 8px 0; color: #64748b; font-size: 0.8rem; line-height: 1.4; font-weight: 400;">This account is already logged in on another device.</p>
+                <p style="margin: 0; color: #1e293b; font-size: 0.8rem; font-weight: 500;">Requesting force logout approval from the other device...</p>
+                <div style="margin-top: 8px; font-size: 0.7rem; color: #ff7a00;" id="waitingTimer">Waiting for response (30 seconds)</div>
+            </div>
+            <div style="display: flex; gap: 8px; padding: 4px 20px 20px 20px;">
+                <button id="cancelWaitBtn" style="flex: 1; padding: 6px 10px; border-radius: 6px; font-weight: 500; font-size: 0.75rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; transition: all 0.15s ease; outline: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); letter-spacing: 0.3px; border: 1.5px solid #ef4444; background: transparent; color: #ef4444;">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Force Logout Denied -->
+    <div id="deniedModal" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 10000; padding: 16px;">
+        <div style="background: white; border-radius: 12px; max-width: 280px; width: 100%; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1), 0 3px 8px rgba(0, 0, 0, 0.05); animation: modalSlideUp 0.2s ease; overflow: hidden;">
+            <div style="padding: 20px 20px 12px 20px; text-align: center;">
+                <div style="margin-bottom: 8px;">
+                    <i class="fas fa-ban" style="font-size: 1.6rem; color: #dc2626; opacity: 0.7;"></i>
+                </div>
+                <h3 style="margin: 0 0 4px 0; color: #1e293b; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em;">Force Logout Denied</h3>
+                <p style="margin: 0; color: #64748b; font-size: 0.8rem; line-height: 1.4; font-weight: 400;">The other device denied the force logout request. Please try again later or contact the current user.</p>
+            </div>
+            <div style="display: flex; gap: 8px; padding: 4px 20px 20px 20px;">
+                <button id="closeDeniedBtn" style="flex: 1; padding: 6px 10px; border-radius: 6px; font-weight: 500; font-size: 0.75rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; transition: all 0.15s ease; outline: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); letter-spacing: 0.3px; border: 1.5px solid #0f7a4a; background: transparent; color: #0f7a4a;">
+                    <i class="fas fa-check"></i> OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: Confirmation Modal (replaces confirm) -->
+    <div id="confirmModal" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 10000; padding: 16px;">
+        <div style="background: white; border-radius: 12px; max-width: 280px; width: 100%; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1), 0 3px 8px rgba(0, 0, 0, 0.05); animation: modalSlideUp 0.2s ease; overflow: hidden;">
+            <div style="padding: 20px 20px 12px 20px; text-align: center;">
+                <div style="margin-bottom: 8px;">
+                    <i class="fas fa-question-circle" style="font-size: 1.6rem; color: #ff7a00; opacity: 0.7;"></i>
+                </div>
+                <h3 style="margin: 0 0 4px 0; color: #1e293b; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em;" id="confirmTitle">Confirm Action</h3>
+                <p style="margin: 0; color: #64748b; font-size: 0.8rem; line-height: 1.4; font-weight: 400;" id="confirmMessage">Are you sure?</p>
+            </div>
+            <div style="display: flex; gap: 8px; padding: 4px 20px 20px 20px;">
+                <button id="confirmNoBtn" style="flex: 1; padding: 6px 10px; border-radius: 6px; font-weight: 500; font-size: 0.75rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; transition: all 0.15s ease; outline: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); letter-spacing: 0.3px; border: 1.5px solid #ef4444; background: transparent; color: #ef4444;">
+                    <i class="fas fa-times"></i> No
+                </button>
+                <button id="confirmYesBtn" style="flex: 1; padding: 6px 10px; border-radius: 6px; font-weight: 500; font-size: 0.75rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; transition: all 0.15s ease; outline: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); letter-spacing: 0.3px; border: 1.5px solid #0f7a4a; background: transparent; color: #0f7a4a;">
+                    <i class="fas fa-check"></i> Yes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: Info/Error Modal (replaces alert) -->
+    <div id="infoModal" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 10000; padding: 16px;">
+        <div style="background: white; border-radius: 12px; max-width: 280px; width: 100%; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1), 0 3px 8px rgba(0, 0, 0, 0.05); animation: modalSlideUp 0.2s ease; overflow: hidden;">
+            <div style="padding: 20px 20px 12px 20px; text-align: center;">
+                <div style="margin-bottom: 8px;" id="infoIcon">
+                    <i class="fas fa-info-circle" style="font-size: 1.6rem; color: #0f7a4a; opacity: 0.7;"></i>
+                </div>
+                <h3 style="margin: 0 0 4px 0; color: #1e293b; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em;" id="infoTitle">Notice</h3>
+                <p style="margin: 0; color: #64748b; font-size: 0.8rem; line-height: 1.4; font-weight: 400;" id="infoMessage"></p>
+            </div>
+            <div style="display: flex; gap: 8px; padding: 4px 20px 20px 20px;">
+                <button id="infoOkBtn" style="flex: 1; padding: 6px 10px; border-radius: 6px; font-weight: 500; font-size: 0.75rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; transition: all 0.15s ease; outline: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); letter-spacing: 0.3px; border: 1.5px solid #0f7a4a; background: transparent; color: #0f7a4a;">
+                    <i class="fas fa-check"></i> OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+        <!-- Custom Confirm Modal -->
+    <div id="customConfirmModal" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 10002; padding: 16px;">
+        <div style="background: white; border-radius: 12px; max-width: 320px; width: 100%; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1), 0 3px 8px rgba(0, 0, 0, 0.05); animation: modalSlideUp 0.2s ease; overflow: hidden;">
+            <div style="padding: 20px 20px 12px 20px; text-align: center;">
+                <div style="margin-bottom: 8px;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 1.6rem; color: #ff7a00; opacity: 0.7;"></i>
+                </div>
+                <h3 id="confirmTitle" style="margin: 0 0 8px 0; color: #1e293b; font-size: 1rem; font-weight: 600;">Confirm Action</h3>
+                <p id="confirmMessage" style="margin: 0; color: #64748b; font-size: 0.85rem; line-height: 1.4;">Are you sure?</p>
+            </div>
+            <div style="display: flex; gap: 8px; padding: 4px 20px 20px 20px;">
+                <button id="confirmCancelBtn" style="flex: 1; padding: 8px 10px; border-radius: 6px; font-weight: 500; font-size: 0.75rem; cursor: pointer; border: 1.5px solid #ef4444; background: transparent; color: #ef4444;">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button id="confirmOkBtn" style="flex: 1; padding: 8px 10px; border-radius: 6px; font-weight: 500; font-size: 0.75rem; cursor: pointer; border: 1.5px solid #0f7a4a; background: transparent; color: #0f7a4a;">
+                    <i class="fas fa-check"></i> Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+<!-- Take Over Warning Modal (Device B) - Matching style -->
+<div id="takeOverWarningModal" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 10003; padding: 16px;">
+    <div style="background: white; border-radius: 12px; max-width: 280px; width: 100%; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1), 0 3px 8px rgba(0, 0, 0, 0.05); animation: modalSlideUp 0.2s ease; overflow: hidden;">
+        <div style="padding: 20px 20px 12px 20px; text-align: center;">
+            <div style="margin-bottom: 8px;">
+                <i class="fas fa-exclamation-triangle" style="font-size: 1.6rem; color: #ff7a00; opacity: 0.7;"></i>
+            </div>
+            <h3 style="margin: 0 0 4px 0; color: #1e293b; font-size: 1rem; font-weight: 600;">Take Over Warning</h3>
+            <p style="margin: 0 0 8px 0; color: #64748b; font-size: 0.8rem; line-height: 1.4;">
+                Taking over will immediately log out the other device.
+            </p>
+            <p style="margin: 0; color: #dc2626; font-size: 0.75rem; font-weight: 500;">
+                Any unsaved work on the other device may be lost.
+            </p>
+        </div>
+        <div style="display: flex; gap: 8px; padding: 4px 20px 20px 20px;">
+            <button id="cancelTakeOverBtn" style="flex: 1; padding: 6px 10px; border-radius: 6px; font-weight: 500; font-size: 0.75rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; transition: all 0.15s ease; outline: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); letter-spacing: 0.3px; border: 1.5px solid #ef4444; background: transparent; color: #ef4444;">
+                <i class="fas fa-times"></i> Cancel
+            </button>
+            <button id="confirmTakeOverBtn" style="flex: 1; padding: 6px 10px; border-radius: 6px; font-weight: 500; font-size: 0.75rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; transition: all 0.15s ease; outline: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); letter-spacing: 0.3px; border: 1.5px solid #0f7a4a; background: transparent; color: #0f7a4a;">
+                <i class="fas fa-check"></i> Take Over
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Session Taken Over Modal (Device A) - Matching style -->
+<div id="sessionTakenOverModal" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 10003; padding: 16px;">
+    <div style="background: white; border-radius: 12px; max-width: 280px; width: 100%; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1), 0 3px 8px rgba(0, 0, 0, 0.05); animation: modalSlideUp 0.2s ease; overflow: hidden;">
+        <div style="padding: 20px 20px 12px 20px; text-align: center;">
+            <div style="margin-bottom: 8px;">
+                <i class="fas fa-exchange-alt" style="font-size: 1.6rem; color: #dc2626; opacity: 0.7;"></i>
+            </div>
+            <h3 style="margin: 0 0 4px 0; color: #1e293b; font-size: 1rem; font-weight: 600;">Session Taken Over!</h3>
+            <p style="margin: 0 0 8px 0; color: #64748b; font-size: 0.8rem; line-height: 1.4;">
+                Another device has taken over this account.
+            </p>
+            <div style="margin-top: 12px; background: #fef2f2; padding: 8px; border-radius: 8px;">
+                <div style="font-size: 0.7rem; color: #dc2626; font-weight: 500;">You will be logged out in</div>
+                <div style="font-size: 1.5rem; font-weight: 700; color: #dc2626;" id="takeOverCountdown">5</div>
+                <div style="font-size: 0.7rem; color: var(--text-light);">seconds</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- MODAL 6: Session Recovery (Browser closed without logout) -->
+    <div id="sessionRecoveryModal" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 10000; padding: 16px;">
+        <div style="background: white; border-radius: 12px; max-width: 280px; width: 100%; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1), 0 3px 8px rgba(0, 0, 0, 0.05); animation: modalSlideUp 0.2s ease; overflow: hidden;">
+            <div style="padding: 20px 20px 12px 20px; text-align: center;">
+                <div style="margin-bottom: 8px;">
+                    <i class="fas fa-window-close" style="font-size: 1.6rem; color: #ff7a00; opacity: 0.7;"></i>
+                </div>
+                <h3 style="margin: 0 0 4px 0; color: #1e293b; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em;">Previous Session Detected</h3>
+                <p style="margin: 0 0 8px 0; color: #64748b; font-size: 0.8rem; line-height: 1.4; font-weight: 400;">
+                    You closed the browser without logging out. We are cleaning up your previous session to ensure security.
+                </p>
+                <div style="margin-top: 12px; background: #f0fdf4; padding: 8px; border-radius: 8px;">
+                    <div style="font-size: 0.7rem; color: var(--primary-green); font-weight: 500;">Please wait</div>
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary-green);" id="cooldownTimer">10</div>
+                    <div style="font-size: 0.7rem; color: var(--text-light);">seconds before retry</div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 8px; padding: 4px 20px 20px 20px;">
+                <button id="recoveryOkBtn" style="flex: 1; padding: 6px 10px; border-radius: 6px; font-weight: 500; font-size: 0.75rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; transition: all 0.15s ease; outline: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); letter-spacing: 0.3px; border: 1.5px solid #0f7a4a; background: transparent; color: #0f7a4a; opacity: 0.5; pointer-events: none;" disabled>
+                    <i class="fas fa-hourglass-half"></i> Wait...
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes modalSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/force-logout.js"></script>
+<script>
+// ============ INDEX.HTML - OPTIMIZED FOR 70 CONCURRENT LOGINS ============
+let supabaseClient;
+const SUPABASE_URL = 'https://opibntxwagnjazpbtxrv.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_UwyTZU3BYj41z0D7beu9Hg_pIZcLeWN';
+// ============ COOKIE FUNCTIONS (for cross-browser detection) ============
+function setSessionCookie(sessionId) {
+    // Set cookie that expires in 8 hours, accessible across subdomains
+    const expires = new Date();
+    expires.setTime(expires.getTime() + (8 * 60 * 60 * 1000));
+    document.cookie = `session_id=${sessionId}; expires=${expires.toUTCString()}; path=/; SameSite=Lax; Secure`;
+    console.log('🍪 Session cookie set');
+}
+
+function getSessionCookie() {
+    const name = "session_id=";
+    const decodedCookie = decodeURIComponent(document.cookie);
+    const ca = decodedCookie.split(';');
+    for(let i = 0; i < ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) === ' ') {
+            c = c.substring(1);
+        }
+        if (c.indexOf(name) === 0) {
+            return c.substring(name.length, c.length);
+        }
+    }
+    return "";
+}
+
+function deleteSessionCookie() {
+    document.cookie = "session_id=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    console.log('🍪 Session cookie deleted');
+}
+
+// ============ DEVICE ID MANAGEMENT ============
+function getDeviceId() {
+    // Check if device ID already exists in localStorage
+    let deviceId = localStorage.getItem('deviceId');
+    
+    if (!deviceId) {
+        // Generate a new persistent device ID
+        deviceId = crypto.randomUUID();
+        localStorage.setItem('deviceId', deviceId);
+        console.log('🆕 New Device ID generated:', deviceId);
+    } else {
+        console.log('🆔 Existing Device ID:', deviceId);
+    }
+    
+    return deviceId;
+}
+
+// ============ QUEUE SYSTEM (For 70 concurrent users) ============
+class LoginQueue {
+    constructor(maxConcurrent = 50) {
+        this.queue = [];
+        this.active = 0;
+        this.maxConcurrent = maxConcurrent;
+        this.notificationEl = null;
+    }
+    
+    enqueue(fn) {
+        return new Promise((resolve, reject) => {
+            this.queue.push({ fn, resolve, reject });
+            this.showPosition();
+            this.process();
+        });
+    }
+    
+    async process() {
+        if (this.active >= this.maxConcurrent || !this.queue.length) return;
+        this.active++;
+        const item = this.queue.shift();
+        this.showPosition();
+        try {
+            const result = await item.fn();
+            item.resolve(result);
+        } catch (err) {
+            item.reject(err);
+        } finally {
+            this.active--;
+            this.process();
+        }
+    }
+    
+    showPosition() {
+        if (this.queue.length) {
+            if (!this.notificationEl) {
+                this.notificationEl = document.createElement('div');
+                this.notificationEl.className = 'queue-notify';
+                document.body.appendChild(this.notificationEl);
+            }
+            this.notificationEl.innerHTML = `<i class="fas fa-clock"></i> Position ${this.queue.length} - Please wait...`;
+            this.notificationEl.style.display = 'block';
+        } else if (this.notificationEl) {
+            this.notificationEl.style.display = 'none';
+        }
+    }
+}
+
+const loginQueue = new LoginQueue(50);
+
+// ============ MODAL MANAGER ============
+const ModalManager = {
+    showInfo: function(title, message, type = 'info') {
+        const modal = document.getElementById('infoModal');
+        const iconEl = document.getElementById('infoIcon');
+        const titleEl = document.getElementById('infoTitle');
+        const msgEl = document.getElementById('infoMessage');
+        const iconConfig = {
+            info: { icon: 'fa-info-circle', color: '#0f7a4a' },
+            error: { icon: 'fa-exclamation-circle', color: '#dc2626' },
+            success: { icon: 'fa-check-circle', color: '#0f7a4a' },
+            warning: { icon: 'fa-exclamation-triangle', color: '#ff7a00' }
+        };
+        const config = iconConfig[type] || iconConfig.info;
+        iconEl.innerHTML = `<i class="fas ${config.icon}" style="font-size: 1.6rem; color: ${config.color}; opacity: 0.7;"></i>`;
+        titleEl.textContent = title;
+        msgEl.textContent = message;
+        modal.style.display = 'flex';
+    },
+    showConfirm: function(title, message, onConfirm, onCancel) {
+        const modal = document.getElementById('confirmModal');
+        const titleEl = document.getElementById('confirmTitle');
+        const msgEl = document.getElementById('confirmMessage');
+        const yesBtn = document.getElementById('confirmYesBtn');
+        const noBtn = document.getElementById('confirmNoBtn');
+        titleEl.textContent = title;
+        msgEl.textContent = message;
+        const handleYes = () => {
+            modal.style.display = 'none';
+            yesBtn.removeEventListener('click', handleYes);
+            noBtn.removeEventListener('click', handleNo);
+            if (onConfirm) onConfirm();
+        };
+        const handleNo = () => {
+            modal.style.display = 'none';
+            yesBtn.removeEventListener('click', handleYes);
+            noBtn.removeEventListener('click', handleNo);
+            if (onCancel) onCancel();
+        };
+        yesBtn.addEventListener('click', handleYes);
+        noBtn.addEventListener('click', handleNo);
+        modal.style.display = 'flex';
+    },
+    hideInfo: function() {
+        document.getElementById('infoModal').style.display = 'none';
+    }
+};
+
+// ============ CUSTOM CONFIRM FUNCTION ============
+function showConfirm(message, title = "Confirm Action") {
+    return new Promise((resolve) => {
+        const modal = document.getElementById('customConfirmModal');
+        const titleEl = document.getElementById('confirmTitle');
+        const messageEl = document.getElementById('confirmMessage');
+        const confirmBtn = document.getElementById('confirmOkBtn');
+        const cancelBtn = document.getElementById('confirmCancelBtn');
+        
+        if (!modal) {
+            // Fallback to native confirm if modal doesn't exist
+            resolve(confirm(message));
+            return;
+        }
+        
+        titleEl.textContent = title;
+        messageEl.textContent = message;
+        modal.style.display = 'flex';
+        
+        const handleConfirm = () => {
+            modal.style.display = 'none';
+            cleanup();
+            resolve(true);
+        };
+        
+        const handleCancel = () => {
+            modal.style.display = 'none';
+            cleanup();
+            resolve(false);
+        };
+        
+        const cleanup = () => {
+            confirmBtn.removeEventListener('click', handleConfirm);
+            cancelBtn.removeEventListener('click', handleCancel);
+        };
+        
+        // Remove old listeners to prevent duplicates
+        const newConfirmBtn = confirmBtn.cloneNode(true);
+        const newCancelBtn = cancelBtn.cloneNode(true);
+        confirmBtn.parentNode.replaceChild(newConfirmBtn, confirmBtn);
+        cancelBtn.parentNode.replaceChild(newCancelBtn, cancelBtn);
+        
+        newConfirmBtn.addEventListener('click', handleConfirm);
+        newCancelBtn.addEventListener('click', handleCancel);
+        
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                cleanup();
+                resolve(false);
+            }
+        });
+    });
+}
+
+// ============ OPTIMIZED INIT ============
+async function init() {
+    // Real Supabase Auth session (stored by supabase-js in localStorage as sb-*)
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+    });
+    window.supabaseClient = supabaseClient;
+
+    // Not logged in to the app -> drop any leftover Supabase session
+    if (localStorage.getItem('loggedIn') !== 'true') {
+        try { await supabaseClient.auth.signOut({ scope: 'local' }); } catch (e) {}
+    }
+}
+
+// Login must be the full account address: username@alitagtag.pk133
+// (must match username_to_email() in the SQL). A bare username is rejected.
+const LOGIN_DOMAIN = '@alitagtag.pk133';
+function usernameToEmail(username) {
+    const u = username.trim().toLowerCase();
+    if (!u.endsWith(LOGIN_DOMAIN) || u.length <= LOGIN_DOMAIN.length || u.indexOf('@') !== u.length - LOGIN_DOMAIN.length) return null;
+    return u;
+}
+
+// Clear app data but KEEP the Supabase auth session (sb-* keys)
+function clearAppStorage() {
+    Object.keys(localStorage).forEach(k => { if (!k.startsWith('sb-') && k !== 'deviceId') localStorage.removeItem(k); });
+}
+
+// ============ OPTIMIZED PASSWORD HASHING ============
+async function hashPassword(password) {
+    const msgBuffer = new TextEncoder().encode(password);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ============ OPTIMIZED CREATE SESSION ============
+async function createSession(userId, sessionId) {
+    const deviceId = getDeviceId(); // Get persistent device ID
+    
+    // Deactivate existing sessions first
+    await supabaseClient
+        .from('user_sessions')
+        .update({ is_active: false })
+        .eq('user_id', userId);
+    
+    const { error } = await supabaseClient.from('user_sessions').insert({
+        user_id: userId,
+        session_id: sessionId,
+        device_id: deviceId,  // ✅ Save device ID
+        is_active: true,
+        logged_in_at: new Date().toISOString(),
+        last_activity: new Date().toISOString()
+    });
+    
+    if (error) {
+        console.error('Error creating session:', error);
+        return false;
+    }
+    return true;
+}
+
+// ============ OPTIMIZED SESSION CHECK (with cache for 70 concurrent) ============
+let sessionCache = { userId: null, hasActive: false, sessionId: null, timestamp: 0 };
+
+async function checkActiveSession(userId, forceRefresh = false) {
+    // Skip cache if force refresh is true (for force logout scenarios)
+    if (!forceRefresh && sessionCache.userId === userId && Date.now() - sessionCache.timestamp < 500) {
+        return { hasActiveSession: sessionCache.hasActive, sessionId: sessionCache.sessionId };
+    }
+    
+    // Always get the most recent active session (ordered by creation date)
+    const { data } = await supabaseClient
+        .from('user_sessions')
+        .select('session_id, created_at, last_activity, device_id')
+        .eq('user_id', userId)
+        .eq('is_active', true)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+    
+    const hasActive = data !== null;
+    
+    sessionCache = {
+        userId: userId,
+        hasActive: hasActive,
+        sessionId: data?.session_id,
+        timestamp: Date.now()
+    };
+    
+    // Seconds since the other device last sent a heartbeat (null if unknown)
+    const lastBeat = data ? new Date(data.last_activity || data.created_at).getTime() : null;
+    const idleMs = lastBeat ? Date.now() - lastBeat : null;
+    return { hasActiveSession: hasActive, sessionId: data?.session_id, idleMs, deviceId: data?.device_id };
+}
+
+// ============ FORCE LOGOUT REQUEST ============
+async function createForceLogoutRequest(userId, targetSessionId) {
+    const requestId = crypto.randomUUID();
+    // Only one live request per target: close older pending ones so they never pop up again
+    try {
+        await supabaseClient
+            .from('force_logout_requests')
+            .update({ status: 'cancelled', responded_at: new Date().toISOString() })
+            .eq('target_session_id', targetSessionId)
+            .eq('status', 'pending');
+    } catch (e) { console.error('cancel old requests error', e); }
+    const { data, error } = await supabaseClient
+        .from('force_logout_requests')
+        .insert({
+            user_id: userId,
+            request_session_id: requestId,
+            target_session_id: targetSessionId,
+            status: 'pending',
+            expires_at: new Date(Date.now() + 30000).toISOString()
+        })
+        .select()
+        .single();
+    if (error) throw error;
+    return data;
+}
+
+function showWaitingModal() {
+    const modal = document.getElementById('waitingModal');
+    const timer = document.getElementById('waitingTimer');
+    let timeLeft = 30;
+    modal.style.display = 'flex';
+    const interval = setInterval(() => {
+        timeLeft--;
+        timer.textContent = `Waiting (${timeLeft}s)`;
+        // DO NOT auto-hide or reset button here - let the timeout handler do it
+    }, 1000);
+    return interval;
+}
+function hideWaitingModal() {
+    const modal = document.getElementById('waitingModal');
+    if (modal) modal.style.display = 'none';
+}
+
+function showDeniedModal() {
+    const modal = document.getElementById('deniedModal');
+    if (modal) modal.style.display = 'flex';
+}
+
+// ============ OPTIMIZED PERFORM LOGIN ============
+async function performLogin(user, roleToStore, isDefaultPassword = false) {
+    const sessionId = crypto.randomUUID();
+    const now = new Date().toISOString();
+    
+    try {
+        // ✅ CRITICAL FIX: Update last_login in users table FIRST
+        console.log('🟢 Updating last_login for user:', user.username);
+        
+        const { error: updateError } = await supabaseClient
+            .from('users')
+            .update({ 
+                last_login: now,
+                last_activity: now,
+                updated_at: now
+            })
+            .eq('id', user.id);
+        
+        if (updateError) {
+            console.error('Failed to update last_login:', updateError);
+            ModalManager.showInfo('Login Failed', 'Unable to update login time. Please try again.', 'error');
+            return false;
+        }
+        
+        console.log('✅ last_login updated successfully at:', now);
+        
+        // Clean up any orphaned sessions for this user
+        await supabaseClient
+            .from('user_sessions')
+            .update({ is_active: false, terminated_at: now })
+            .eq('user_id', user.id)
+            .eq('is_active', true);
+        
+        const sessionCreated = await createSession(user.id, sessionId);
+        
+        if (!sessionCreated) {
+            console.error('Session creation failed');
+            ModalManager.showInfo('Login Failed', 'Unable to create session. Please try again.', 'error');
+            return false;
+        }
+        
+        // One login at a time: end this user's OTHER Supabase login sessions (8s grace)
+        try { await supabaseClient.rpc('revoke_auth_sessions', { p_user_id: null }); } catch (e) { console.error('revoke error', e); }
+        
+        clearAppStorage();
+        
+        // ✅ CLEAR THE CLEANUP FLAG ON SUCCESSFUL LOGIN
+        sessionStorage.removeItem('cleanup_attempted');
+        
+        // ✅ Set a flag that we have a session (for browser closure detection)
+        sessionStorage.setItem('had_session', 'true');
+        
+        localStorage.setItem('loggedIn', 'true');
+        localStorage.setItem('userId', user.id);
+        localStorage.setItem('username', user.username);
+        localStorage.setItem('staffName', user.full_name || user.username);
+        localStorage.setItem('userRole', roleToStore);
+        localStorage.setItem('assignedBarangay', user.assigned_barangay || '');
+        localStorage.setItem('loginTime', Date.now().toString());
+        localStorage.setItem('sessionId', sessionId);
+        
+        // Set cookie for cross-browser detection
+        setSessionCookie(sessionId);
+        
+        sessionStorage.setItem('session_active', 'true');
+        
+        // Any account flagged must_change_password (default OR temporary password from an admin reset)
+        // goes to the change-password screen first.
+        if (user.must_change_password === true) {
+            sessionStorage.setItem('mustChangePassword', 'true');
+            sessionStorage.setItem('tempUsername', user.username);
+            window.location.href = 'change-password.html';
+        } else {
+            window.location.href = 'main.html';
+        }
+        return true;
+    } catch (err) {
+        console.error('Login error:', err);
+        ModalManager.showInfo('Login Failed', 'Unable to login. Please try again.', 'error');
+        return false;
+    }
+}
+
+// ============ FORCE LOGOUT FLOW WITH TAKE OVER BUTTON ============
+async function requestForceLogout(user, roleToStore, existingSessionId, loginBtn, originalText, isDefaultPassword) {
+    // Show custom modal with Take Over button
+    const modal = document.getElementById('forceLogoutModal');
+    const takeOverBtn = document.getElementById('takeOverBtn');
+    const allowBtn = document.getElementById('allowForceLogoutBtn');
+    const denyBtn = document.getElementById('denyForceLogoutBtn');
+    
+    // Update modal content for Active Session
+    const modalTitle = modal.querySelector('h3');
+    const modalMessage = modal.querySelector('p');
+    const timerEl = document.getElementById('requestTimer');
+    
+    if (modalTitle) modalTitle.textContent = 'Active Session Detected';
+    if (modalMessage) modalMessage.innerHTML = 'This account is already logged in on another device.';
+    if (timerEl) timerEl.style.display = 'none';
+    
+    // Hide the original timer display
+    const timerDiv = modal.querySelector('#requestTimer');
+    if (timerDiv) timerDiv.style.display = 'none';
+    
+    modal.style.display = 'flex';
+    
+    // ============ TAKE OVER - Immediate force takeover ============
+const handleTakeOver = async () => {
+    console.log('🔴 Take Over button clicked');
+    
+    // Show warning modal
+    const warningModal = document.getElementById('takeOverWarningModal');
+    if (!warningModal) {
+        console.error('Warning modal not found!');
+        // Fallback to confirm
+        const confirmed = confirm('⚠️ WARNING: Taking over will immediately log out the other device. Any unsaved work may be lost. Do you want to continue?');
+        if (!confirmed) {
+            modal.style.display = 'flex';
+            return;
+        }
+    } else {
+        warningModal.style.display = 'flex';
+        
+        // Wait for user response
+        const result = await new Promise((resolve) => {
+            const cancelBtn = document.getElementById('cancelTakeOverBtn');
+            const confirmBtn = document.getElementById('confirmTakeOverBtn');
+            
+            const cleanup = () => {
+                cancelBtn.removeEventListener('click', cancelHandler);
+                confirmBtn.removeEventListener('click', confirmHandler);
+                warningModal.style.display = 'none';
+            };
+            
+            const cancelHandler = () => {
+                cleanup();
+                resolve(false);
+            };
+            
+            const confirmHandler = () => {
+                cleanup();
+                resolve(true);
+            };
+            
+            cancelBtn.onclick = cancelHandler;
+            confirmBtn.onclick = confirmHandler;
+        });
+        
+        if (!result) {
+            modal.style.display = 'flex';
+            return;
+        }
+    }
+    
+    console.log('🚀 User confirmed TAKE OVER');
+    modal.style.display = 'none';
+    loginBtn.disabled = true;
+    loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Taking over...';
+    
+    try {
+        await supabaseClient
+            .from('force_logout_requests')
+            .insert({
+                user_id: user.id,
+                request_session_id: crypto.randomUUID(),
+                target_session_id: existingSessionId,
+                status: 'approved',
+                expires_at: new Date(Date.now() + 5000).toISOString()
+            });
+        
+        await new Promise(resolve => setTimeout(resolve, 500));
+        
+        await supabaseClient
+            .from('user_sessions')
+            .update({ 
+                is_active: false, 
+                terminated_at: new Date().toISOString(),
+                terminated_reason: 'take_over'
+            })
+            .eq('user_id', user.id)
+            .eq('is_active', true);
+        
+        console.log('✅ All sessions terminated via Take Over');
+        // Also end the other devices' Supabase login sessions (8s grace so they see the notice)
+        try { await supabaseClient.rpc('revoke_auth_sessions', { p_user_id: null }); } catch (e) { console.error('revoke error', e); }
+        
+        localStorage.removeItem('sessionId');
+        localStorage.removeItem('userId');
+        localStorage.removeItem('loggedIn');
+        
+        setTimeout(async () => {
+            await performLogin(user, roleToStore, isDefaultPassword);
+        }, 100);
+        
+    } catch (err) {
+        console.error('Take over error:', err);
+        ModalManager.showInfo('Take Over Failed', 'Unable to take over. Please try again.', 'error');
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = originalText;
+        modal.style.display = 'none';
+    }
+};
+    
+// ============ REQUEST FORCE LOGOUT (Original flow) ============
+const handleRequest = async () => {
+    console.log('📢 User chose REQUEST - sending force logout request');
+    modal.style.display = 'none';
+    loginBtn.disabled = true;
+    loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Requesting...';
+    
+    // Flag to track if request was cancelled by user
+    let wasCancelled = false;
+    
+    try {
+        const request = await createForceLogoutRequest(user.id, existingSessionId);
+        
+        // Show waiting modal
+        const waitModal = document.getElementById('waitingModal');
+        const timer = document.getElementById('waitingTimer');
+        let timeLeft = 30;
+        waitModal.style.display = 'flex';
+        
+        let timerInterval = setInterval(() => {
+            timeLeft--;
+            timer.textContent = `Waiting (${timeLeft}s)`;
+            // Don't auto-hide
+        }, 1000);
+        
+        let responseChannel = null;
+        let timeoutHandler = null;
+        let pollHandler = null;
+        let finished = false;
+
+        const stopAll = () => {
+            finished = true;
+            clearInterval(timerInterval);
+            if (timeoutHandler) clearTimeout(timeoutHandler);
+            if (pollHandler) clearInterval(pollHandler);
+            if (responseChannel) { try { supabaseClient.removeChannel(responseChannel); } catch (e) {} }
+            waitModal.style.display = 'none';
+        };
+
+        // Handle cancel button (onclick, so repeated requests never stack listeners)
+        const cancelBtn = document.getElementById('cancelWaitBtn');
+        cancelBtn.onclick = () => {
+            if (finished) return;
+            wasCancelled = true;
+            console.log('❌ User cancelled the force logout request');
+            stopAll();
+            loginBtn.disabled = false;
+            loginBtn.innerHTML = originalText;
+            supabaseClient
+                .from('force_logout_requests')
+                .update({ status: 'cancelled', responded_at: new Date().toISOString() })
+                .eq('id', request.id)
+                .then(() => console.log('Request cancelled in database'))
+                .catch(err => console.error('Failed to cancel request:', err));
+        };
+
+        // One place that reacts to the other device's answer (realtime OR polling)
+        const handleStatus = async (status) => {
+            if (finished || wasCancelled) return;
+            if (status === 'approved') {
+                console.log('✅ Force logout approved by other device');
+                stopAll();
+                localStorage.removeItem('sessionId');
+                localStorage.removeItem('userId');
+                localStorage.removeItem('loggedIn');
+                await supabaseClient
+                    .from('user_sessions')
+                    .update({ is_active: false, terminated_at: new Date().toISOString(), terminated_reason: 'force_logout_approved' })
+                    .eq('session_id', existingSessionId);
+                await performLogin(user, roleToStore, isDefaultPassword);
+            } else if (status === 'denied') {
+                console.log('❌ Force logout denied by other device');
+                stopAll();
+                showDeniedModal();
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = originalText;
+            }
+        };
+
+        console.log('Created request:', request);
+
+        responseChannel = supabaseClient
+            .channel(`force_logout_response_${request.request_session_id}`)
+            .on('postgres_changes', {
+                event: 'UPDATE',
+                schema: 'public',
+                table: 'force_logout_requests',
+                filter: `request_session_id=eq.${request.request_session_id}`
+            }, (payload) => handleStatus(payload.new.status))
+            .subscribe((status) => {
+                console.log('📡 Force logout response subscription status:', status);
+            });
+
+        // Fallback in case realtime is slow or unavailable: ask the database every 2s
+        pollHandler = setInterval(async () => {
+            if (finished) return;
+            try {
+                const { data } = await supabaseClient
+                    .from('force_logout_requests')
+                    .select('status')
+                    .eq('id', request.id)
+                    .maybeSingle();
+                if (data && data.status && data.status !== 'pending') handleStatus(data.status);
+            } catch (e) { /* ignore network errors */ }
+        }, 2000);
+
+        timeoutHandler = setTimeout(() => {
+            if (finished || wasCancelled) return;
+            console.log('⏰ Force logout request timed out');
+            stopAll();
+            // mark the request expired so it can never pop up later on the other device
+            supabaseClient.from('force_logout_requests')
+                .update({ status: 'expired', responded_at: new Date().toISOString() })
+                .eq('id', request.id).eq('status', 'pending')
+                .then(() => {}).catch(() => {});
+            showDeniedModal();
+            loginBtn.disabled = false;
+            loginBtn.innerHTML = originalText;
+        }, 31000);
+
+    } catch (err) {
+        console.error('Force logout error:', err);
+        const waitModal = document.getElementById('waitingModal');
+        if (waitModal) waitModal.style.display = 'none';
+        ModalManager.showInfo('Request Failed', 'Unable to send force logout request.', 'error');
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = originalText;
+    }
+};
+    
+    // ============ CANCEL ============
+    const handleCancel = () => {
+        console.log('❌ User cancelled login');
+        modal.style.display = 'none';
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = originalText;
+        ModalManager.showInfo('Cancelled', 'Login cancelled.', 'info');
+    };
+    
+    // Remove old event listeners and add new ones
+    const newTakeOverBtn = takeOverBtn.cloneNode(true);
+    const newAllowBtn = allowBtn.cloneNode(true);
+    const newDenyBtn = denyBtn.cloneNode(true);
+    takeOverBtn.parentNode.replaceChild(newTakeOverBtn, takeOverBtn);
+    allowBtn.parentNode.replaceChild(newAllowBtn, allowBtn);
+    denyBtn.parentNode.replaceChild(newDenyBtn, denyBtn);
+    
+    newTakeOverBtn.onclick = handleTakeOver;
+    newAllowBtn.onclick = handleRequest;
+    newDenyBtn.onclick = handleCancel;
+}
+// ============ MAIN LOGIN HANDLER (WITH COOKIE DETECTION) ============
+async function handleLogin(event) {
+    event.preventDefault();
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const loginBtn = document.getElementById('loginButton');
+    const originalText = loginBtn.innerHTML;
+    
+    if (!username || !password) {
+        ModalManager.showInfo('Missing Information', 'Please enter both username and password.', 'warning');
+        return;
+    }
+    
+    loginBtn.disabled = true;
+    loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Queuing...';
+    
+    try {
+        await loginQueue.enqueue(async () => {
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+            
+            const loginEmail = usernameToEmail(username);
+            if (!loginEmail) {
+                throw new Error('Username is incorrect');          // not in the form username@alitagtag.pk133
+            }
+
+            // Ask the database whether this username exists (sql/06-login-check.sql).
+            // If that function is not installed yet we simply skip this check.
+            let usernameChecked = false;
+            try {
+                const { data: chk, error: chkErr } = await supabaseClient.rpc('login_check', { p_email: loginEmail });
+                if (!chkErr && chk) {
+                    usernameChecked = true;
+                    if (chk === 'no_user') throw new Error('Username is incorrect');
+                    if (chk === 'inactive') throw new Error('This account is disabled. Please contact the administrator.');
+                }
+            } catch (e) {
+                if (e && /Username is incorrect|disabled/.test(e.message)) throw e;
+            }
+            const hashedPassword = await hashPassword(password);
+
+            // Real authentication with Supabase Auth (password = SHA-256 hash, same as before)
+            const { data: authData, error: authError } = await supabaseClient.auth.signInWithPassword({
+                email: loginEmail,
+                password: hashedPassword
+            });
+            if (authError || !authData || !authData.user) {
+                throw new Error(usernameChecked ? 'Password is incorrect' : 'Invalid username or password');
+            }
+
+            // Load this account's profile (RLS only lets a user read their own row)
+            const { data: user, error } = await supabaseClient
+                .from('users')
+                .select('id, username, full_name, role, assigned_barangay, must_change_password, is_active')
+                .eq('auth_id', authData.user.id)
+                .maybeSingle();
+
+            if (error || !user || user.is_active === false) {
+                try { await supabaseClient.auth.signOut({ scope: 'local' }); } catch (e) {}
+                throw new Error('Invalid username or password');
+            }
+            
+            // Check if password is the default 'password123'
+            const DEFAULT_PASSWORD = 'password123';
+            const isDefaultPassword = (password === DEFAULT_PASSWORD);
+            
+            const roleToStore = (user.role || '').toLowerCase() === 'admin' ? 'admin' : 'staff';
+            
+            // ============ GET SESSION INFO ============
+            const cookieSessionId = getSessionCookie();
+            const hasCookie = cookieSessionId !== "";
+            const hasLocalSessionId = localStorage.getItem('sessionId') !== null;
+            const wasSessionActive = sessionStorage.getItem('session_active') === 'true';
+            const hadSessionFlag = sessionStorage.getItem('had_session') === 'true';
+            sessionStorage.removeItem('session_active');
+            
+            // Check for active session in database
+            let { hasActiveSession, sessionId: existingSessionId, idleMs, deviceId: existingDeviceId } = await checkActiveSession(user.id, true);
+
+            // 1) SAME DEVICE: the old session can only be this same browser (closed without logout,
+            //    or another tab of it). You can't conflict with yourself -> end it and continue, no prompt.
+            // 2) A browser closed without logging out stops sending heartbeats (every 15 s).
+            //    No heartbeat for 45 s = nobody is really there -> end that session silently.
+            const STALE_MS = 45000;
+            const sameDevice = hasActiveSession && existingDeviceId && existingDeviceId === getDeviceId();
+            if (hasActiveSession && (sameDevice || (idleMs !== null && idleMs > STALE_MS))) {
+                console.log(sameDevice ? '🧹 Same device - replacing old session' : '🧹 Stale session (no heartbeat for ' + Math.round(idleMs / 1000) + 's) - cleaning up');
+                await supabaseClient
+                    .from('user_sessions')
+                    .update({ is_active: false, terminated_at: new Date().toISOString(), terminated_reason: sameDevice ? 'same_device_relogin' : 'browser_closed' })
+                    .eq('user_id', user.id)
+                    .eq('is_active', true);
+                hasActiveSession = false;
+                existingSessionId = null;
+                sessionCache = { userId: null, hasActive: false, sessionId: null, timestamp: 0 };
+            }
+            
+            // ============ STEP 1: BROWSER CLOSURE (Same device, same browser) ============
+            const isBrowserClosure = hasCookie && hasLocalSessionId && !wasSessionActive && !hadSessionFlag;
+            
+            if (isBrowserClosure) {
+                console.log('🔄 Browser closure detected - showing session recovery modal (10s)');
+                
+                const enteredUsername = username;
+                const enteredPassword = password;
+                
+                await supabaseClient
+                    .from('user_sessions')
+                    .update({ is_active: false, terminated_at: new Date().toISOString() })
+                    .eq('session_id', cookieSessionId);
+                
+                clearAppStorage();
+                sessionStorage.clear();
+                deleteSessionCookie();
+                
+                document.getElementById('username').value = enteredUsername;
+                document.getElementById('password').value = enteredPassword;
+                
+                const modal = document.getElementById('sessionRecoveryModal');
+                const timerEl = document.getElementById('cooldownTimer');
+                const okBtn = document.getElementById('recoveryOkBtn');
+                let countdown = 10;
+                timerEl.textContent = countdown;
+                modal.style.display = 'flex';
+                
+                const interval = setInterval(() => {
+                    countdown--;
+                    timerEl.textContent = countdown;
+                    if (countdown <= 0) {
+                        clearInterval(interval);
+                        okBtn.disabled = false;
+                        okBtn.style.opacity = '1';
+                        okBtn.style.pointerEvents = 'auto';
+                        okBtn.innerHTML = '<i class="fas fa-check"></i> Login';
+                        
+                        okBtn.onclick = async () => {
+                            modal.style.display = 'none';
+                            loginBtn.disabled = false;
+                            loginBtn.innerHTML = originalText;
+                            document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+                        };
+                    }
+                }, 1000);
+                
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = originalText;
+                return;
+            }
+            
+            // ============ STEP 2: SAME DEVICE, DIFFERENT BROWSER ============
+            // Cookie exists but no localStorage - same device, different browser (Messenger → Chrome)
+            if (hasCookie && !hasLocalSessionId && !wasSessionActive) {
+                console.log('🔄 Same device, different browser detected - showing session recovery modal (10s)');
+                
+                const enteredUsername = username;
+                const enteredPassword = password;
+                
+                await supabaseClient
+                    .from('user_sessions')
+                    .update({ is_active: false, terminated_at: new Date().toISOString() })
+                    .eq('session_id', cookieSessionId);
+                
+                clearAppStorage();
+                deleteSessionCookie();
+                sessionStorage.clear();
+                
+                document.getElementById('username').value = enteredUsername;
+                document.getElementById('password').value = enteredPassword;
+                
+                const modal = document.getElementById('sessionRecoveryModal');
+                const timerEl = document.getElementById('cooldownTimer');
+                const okBtn = document.getElementById('recoveryOkBtn');
+                let countdown = 10;
+                timerEl.textContent = countdown;
+                modal.style.display = 'flex';
+                
+                const interval = setInterval(() => {
+                    countdown--;
+                    timerEl.textContent = countdown;
+                    if (countdown <= 0) {
+                        clearInterval(interval);
+                        okBtn.disabled = false;
+                        okBtn.style.opacity = '1';
+                        okBtn.style.pointerEvents = 'auto';
+                        okBtn.innerHTML = '<i class="fas fa-check"></i> Login';
+                        
+                        okBtn.onclick = async () => {
+                            modal.style.display = 'none';
+                            loginBtn.disabled = false;
+                            loginBtn.innerHTML = originalText;
+                            document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+                        };
+                    }
+                }, 1000);
+                
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = originalText;
+                return;
+            }
+            
+// ============ STEP 3: CHECK BY DEVICE ID (UPDATED: 45 seconds) ============
+if (hasActiveSession) {
+    const currentDeviceId = getDeviceId();
+    
+    // Get the existing session's device ID and age
+    const { data: existingSession } = await supabaseClient
+        .from('user_sessions')
+        .select('device_id, created_at')
+        .eq('session_id', existingSessionId)
+        .single();
+    
+    const isSameDevice = existingSession?.device_id === currentDeviceId;
+    const sessionAge = existingSession ? Date.now() - new Date(existingSession.created_at).getTime() : 0;
+    const isRecentSession = sessionAge < 45000; // ✅ CHANGED: 45 seconds (was 120000)
+    
+    // SAME DEVICE, different browser (Messenger → Chrome)
+    if (isSameDevice && isRecentSession) {
+        console.log('🔄 Same device, different browser detected - showing session recovery modal (10s)');
+        console.log('Session age:', Math.round(sessionAge / 1000), 'seconds (within 45s window)');
+        
+        const enteredUsername = username;
+        const enteredPassword = password;
+        
+        // Clean up the old session
+        await supabaseClient
+            .from('user_sessions')
+            .update({ is_active: false, terminated_at: new Date().toISOString() })
+            .eq('session_id', existingSessionId);
+        
+        clearAppStorage();
+        deleteSessionCookie();
+        sessionStorage.clear();
+        
+        document.getElementById('username').value = enteredUsername;
+        document.getElementById('password').value = enteredPassword;
+        
+        const modal = document.getElementById('sessionRecoveryModal');
+        const timerEl = document.getElementById('cooldownTimer');
+        const okBtn = document.getElementById('recoveryOkBtn');
+        let countdown = 10;
+        timerEl.textContent = countdown;
+        modal.style.display = 'flex';
+        
+        const interval = setInterval(() => {
+            countdown--;
+            timerEl.textContent = countdown;
+            if (countdown <= 0) {
+                clearInterval(interval);
+                okBtn.disabled = false;
+                okBtn.style.opacity = '1';
+                okBtn.style.pointerEvents = 'auto';
+                okBtn.innerHTML = '<i class="fas fa-check"></i> Login';
+                
+                okBtn.onclick = async () => {
+                    modal.style.display = 'none';
+                    loginBtn.disabled = false;
+                    loginBtn.innerHTML = originalText;
+                    document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+                };
+            }
+        }, 1000);
+        
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = originalText;
+        return;
+    }
+    
+    // DIFFERENT DEVICE (or session older than 45 seconds)
+    if (!isSameDevice || !isRecentSession) {
+        console.log('🔔 Different device or old session detected - showing force logout modal (30s)');
+        if (!isSameDevice) console.log('  - Different device ID');
+        if (!isRecentSession) console.log('  - Session age:', Math.round(sessionAge / 1000), 'seconds (exceeded 45s window)');
+        await requestForceLogout(user, roleToStore, existingSessionId, loginBtn, originalText, isDefaultPassword);
+        return;
+    }
+    
+    // Fallback for other cases
+    const cleanupAttempted = sessionStorage.getItem('cleanup_attempted') === 'true';
+    
+    if (cleanupAttempted) {
+        console.log('⚠️ Cleanup already attempted, forcing normal login');
+        await performLogin(user, roleToStore, isDefaultPassword);
+        return;
+    }
+    
+    const currentSessionId = localStorage.getItem('sessionId');
+    const isSameSession = currentSessionId && currentSessionId === existingSessionId;
+    
+    if (isSameSession) {
+        console.log('🔄 Same session detected - user probably refreshed the page');
+        await performLogin(user, roleToStore, isDefaultPassword);
+        return;
+    }
+    
+    await requestForceLogout(user, roleToStore, existingSessionId, loginBtn, originalText, isDefaultPassword);
+    return;
+}
+            
+            // ============ NO ISSUES - NORMAL LOGIN ============
+            await performLogin(user, roleToStore, isDefaultPassword);
+        });
+    } catch (err) {
+        ModalManager.showInfo('Login Failed', err.message || 'An error occurred.', 'error');
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = originalText;
+    }
+}
+
+function guestAllowed() {
+    try { return !(window.AppSettings && AppSettings.get('security').guestEnabled === false); } catch (e) { return true; }
+}
+function syncGuestButton() {
+    const b = document.getElementById('guestLoginBtn'); if (!b) return;
+    const box = b.parentElement;
+    if (box) box.style.display = guestAllowed() ? '' : 'none';
+    try {
+        const m = parseInt(AppSettings.get('security').guestIdleMinutes, 10);
+        const note = box && box.querySelector('p');
+        if (note && m >= 5) note.textContent = note.textContent.replace(/\d+ minutes/, m + ' minutes');
+    } catch (e) {}
+}
+document.addEventListener('appsettings:ready', syncGuestButton);
+document.addEventListener('appsettings:changed', syncGuestButton);
+
+async function guestLogin() {
+    if (!guestAllowed()) {
+        ModalManager.showInfo('Guest Access Turned Off', 'Guest access has been turned off by the administrator. Please log in with your staff account.', 'warning');
+        syncGuestButton();
+        return;
+    }
+    console.log("🔍 Guest login started");
+    
+    // Reuse this browser's existing guest session if there is one (avoids creating a new anonymous user every click)
+    let reuse = false, keep = {};
+    try {
+        const { data } = await supabaseClient.auth.getSession();
+        reuse = !!(data && data.session && data.session.user && data.session.user.is_anonymous);
+    } catch (e) {}
+    if (reuse) {
+        Object.keys(localStorage).forEach(k => { if (k.startsWith('sb-')) keep[k] = localStorage.getItem(k); });
+    } else {
+        try { await supabaseClient.auth.signOut({ scope: 'local' }); } catch (e) {}
+    }
+    localStorage.clear();
+    Object.keys(keep).forEach(k => localStorage.setItem(k, keep[k]));
+
+    // Guests get a read-only anonymous Supabase session (needs
+    // "Allow anonymous sign-ins" enabled in Supabase > Authentication > Sign In / Providers)
+    if (!reuse) {
+        let failed = false;
+        try {
+            const { error: anonError } = await supabaseClient.auth.signInAnonymously();
+            if (anonError) { console.error('Guest sign-in failed:', anonError.message); failed = true; }
+        } catch (e) { console.error('Guest sign-in failed:', e); failed = true; }
+        if (failed) {
+            ModalManager.showInfo('Guest Access Unavailable', 'Guest access is not available right now. Please try again later or log in with your staff account.', 'warning');
+            return;
+        }
+    }
+    
+    // Set guest credentials
+    localStorage.setItem('loggedIn', 'true');
+    localStorage.setItem('isGuest', 'true');
+    localStorage.setItem('username', 'guest');
+    localStorage.setItem('staffName', 'Guest User');
+    localStorage.setItem('userRole', 'guest');
+    localStorage.setItem('loginTime', Date.now().toString());
+    
+    // Verify the data was saved
+    console.log("✅ Guest data saved:");
+    console.log("  - loggedIn:", localStorage.getItem('loggedIn'));
+    console.log("  - isGuest:", localStorage.getItem('isGuest'));
+    console.log("  - userRole:", localStorage.getItem('userRole'));
+    
+    // Try to redirect to dashboard
+    console.log("🔄 Attempting to redirect to dashboard.html");
+    window.location.href = 'dashboard.html';
+}
+
+function setupPasswordToggle() {
+    const toggleBtn = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.querySelector('i').classList.toggle('fa-eye');
+            this.querySelector('i').classList.toggle('fa-eye-slash');
+        });
+    }
+}
+
+// ============ ALSO UPDATE LOGOUT TO DELETE COOKIE ============
+// Add this function to be called from force-logout.js
+window.deleteSessionCookie = deleteSessionCookie;
+
+document.addEventListener('DOMContentLoaded', async function() {
+    await init();
+    // Explain why the user was sent back to the login page
+    try {
+        const q = new URLSearchParams(window.location.search);
+        const notice = q.get('takeover') ? ['Session Taken Over', 'Your account was logged in on another device, so this session was ended.', 'warning']
+                     : q.get('guest') === 'expired' ? ['Guest Session Ended', 'Your guest session ended after a period of inactivity. Choose Continue as Guest to start again.', 'info']
+                     : q.get('idle') ? ['Logged Out', 'You were logged out automatically because of inactivity.', 'info']
+                     : q.get('guest') === 'off' ? ['Guest Access Turned Off', 'Guest access has been turned off by the administrator.', 'warning']
+                     : q.get('adminlogout') ? ['Logged Out by Admin', 'An administrator logged this account out from all devices.', 'warning']
+                     : null;
+        if (notice) {
+            setTimeout(() => ModalManager.showInfo(notice[0], notice[1], notice[2]), 300);
+            history.replaceState(null, '', window.location.pathname);
+        }
+    } catch (e) {}
+    setupPasswordToggle();
+    document.getElementById('loginForm').addEventListener('submit', handleLogin);
+    document.getElementById('guestLoginBtn').addEventListener('click', guestLogin);
+    syncGuestButton();
+    document.getElementById('cancelWaitBtn').onclick = () => {
+    hideWaitingModal();
+    // Reset the login button
+    const loginBtn = document.getElementById('loginButton');
+    const originalText = loginBtn.innerHTML;
+    // Check if it's stuck in requesting state
+    if (loginBtn.innerHTML.includes('Requesting') || loginBtn.innerHTML.includes('spinner')) {
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+    }
+    // Also reset any pending request flags
+    sessionStorage.removeItem('cleanup_attempted');
+};
+document.getElementById('closeDeniedBtn').onclick = () => {
+    document.getElementById('deniedModal').style.display = 'none';
+    // Optional: Clear any pending state
+};
+    document.getElementById('infoOkBtn').onclick = () => {
+        document.getElementById('infoModal').style.display = 'none';
+    };
+});
+</script>
+<script>
+(function(){
+  var a=document.getElementById('apkLink'); if(!a) return;
+  var android=/android/i.test(navigator.userAgent||'');
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  if(!android||standalone) return;
+  fetch(a.getAttribute('href'),{method:'HEAD',cache:'no-store'}).then(function(r){
+    var ct=(r.headers.get('content-type')||'');
+    if(r.ok && ct.indexOf('text/html')<0){ a.style.display='inline-block'; var b=document.getElementById('installApp'); if(b) b.style.display='block'; }
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

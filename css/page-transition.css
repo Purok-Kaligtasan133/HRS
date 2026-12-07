@@ -1,0 +1,18 @@
+/* Smooth page switching (desktop): the top bar and sidebar stay in place, only the content fades.
+   Uses cross-document View Transitions (Chrome / Edge / Safari 18+); other browsers simply navigate as before. */
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+  /* (@view-transition opt-in is inline at the top of each page's <head> so it is seen before any script) */
+  header.topbar { view-transition-name: vt-topbar; position: relative; z-index: 1000; }   /* keeps its dropdowns above the page content */
+  .sidebar      { view-transition-name: vt-sidebar; }
+
+  /* static parts: no cross-fade, no movement */
+  ::view-transition-group(vt-topbar), ::view-transition-group(vt-sidebar) { animation: none; }
+  ::view-transition-old(vt-topbar), ::view-transition-old(vt-sidebar) { display: none; }
+  ::view-transition-new(vt-topbar), ::view-transition-new(vt-sidebar) { animation: none; }
+
+  /* the page itself: quick, soft cross-fade */
+  ::view-transition-old(root) { animation: vtOut .12s ease-out both; }
+  ::view-transition-new(root) { animation: vtIn .22s ease-out both; }
+  @keyframes vtOut { to { opacity: 0; } }
+  @keyframes vtIn  { from { opacity: 0; } }
+}

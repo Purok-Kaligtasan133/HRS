@@ -1,0 +1,12 @@
+/* Member form: numbered chip + title instead of the green section bar */
+#memberPanel .form-section {
+  background: none !important; border: 0 !important; border-left: 0 !important; box-shadow: none !important;
+  padding: 0 !important; margin: 4px 0 14px !important;
+  display: flex !important; align-items: center; gap: 12px;
+}
+#memberPanel .form-section h5 { margin: 0 !important; font-size: 1.1rem !important; flex: 1; color: var(--accent1, #0f7a4a); }
+#memberPanel .ms-chip {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 26px; height: 26px; border-radius: 50%; color: #fff; font-size: .9rem; font-weight: 700;
+  background: linear-gradient(90deg, var(--accent1, #0f7a4a), var(--accent2, #34b78f));
+}

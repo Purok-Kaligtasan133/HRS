@@ -1,0 +1,46 @@
+/* Mobile bottom navigation – floating bar with a raised, notched active tab (header green) */
+@property --nx { syntax: '<length>'; inherits: true; initial-value: -200px; }
+@media (max-width: 768px) {
+  html body { padding-bottom: 92px !important; }
+  html body nav.mobile-bottom-nav {
+    display: block !important; flex-direction: row !important;
+    left: 10px !important; right: 10px !important; bottom: 10px !important;
+    width: auto !important; height: 64px !important; padding: 0 !important;
+    background: transparent !important; border: 0 !important; box-shadow: none !important;
+    overflow: visible !important; border-radius: 22px !important;
+    filter: drop-shadow(0 4px 14px rgba(15, 40, 30, .18));
+    z-index: 1000 !important;
+  }
+  /* the bar itself, with a round bite taken out where the active tab sits */
+  html body nav.mobile-bottom-nav::before {
+    content: ''; position: absolute; inset: 0; background: #f7f8f7; border-radius: 22px;
+    -webkit-mask: radial-gradient(circle 35px at var(--nx) 2px, transparent 34px, #000 35.5px);
+            mask: radial-gradient(circle 35px at var(--nx) 2px, transparent 34px, #000 35.5px);
+  }
+  html body nav.mobile-bottom-nav.nx-anim::before { transition: --nx .35s cubic-bezier(.3,.9,.3,1); }
+  html body nav.mobile-bottom-nav .mobile-nav-items { position: relative; display: flex !important; align-items: stretch !important; justify-content: space-around !important; height: 100% !important; overflow: visible !important; }
+
+  html body nav.mobile-bottom-nav .mobile-nav-item {
+    position: relative; flex: 1 1 0 !important; min-width: 0 !important; height: 100% !important; max-height: 100% !important;
+    padding: 0 2px 7px !important; overflow: visible !important; background: transparent !important; border-radius: 0 !important;
+    color: #1f2937 !important; justify-content: flex-end !important; align-items: center !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html body nav.mobile-bottom-nav .mobile-nav-item.admin-only:not(.admin-visible) { display: none !important; }
+  html body nav.mobile-bottom-nav .mobile-nav-icon {
+    width: 40px !important; height: 40px !important; margin: 0 0 1px !important; display: flex !important; align-items: center; justify-content: center;
+    font-size: 1.15rem !important; border-radius: 50%; transition: transform .35s cubic-bezier(.3,.9,.3,1), background .25s, color .25s, box-shadow .25s;
+  }
+  html body nav.mobile-bottom-nav .mobile-nav-icon i { font-size: 1.15rem !important; margin: 0 !important; }
+  html body nav.mobile-bottom-nav .mobile-nav-text { font-size: .66rem !important; font-weight: 500 !important; line-height: 1.1; color: #1f2937; white-space: nowrap; }
+
+  /* active tab: raised green circle, bold label */
+  html body nav.mobile-bottom-nav .mobile-nav-item.active { color: #0b5d38 !important; background: transparent !important; }
+  html body nav.mobile-bottom-nav .mobile-nav-item.active .mobile-nav-icon {
+    transform: translateY(-26px); width: 52px !important; height: 52px !important; margin-bottom: -12px !important;
+    background: linear-gradient(135deg, var(--accent1, #0f7a4a), var(--accent2, #34b78f)); color: #fff !important;
+    box-shadow: 0 6px 14px rgba(15, 122, 74, .35);
+  }
+  html body nav.mobile-bottom-nav .mobile-nav-item.active .mobile-nav-icon i { color: #fff !important; font-size: 1.3rem !important; }
+  html body nav.mobile-bottom-nav .mobile-nav-item.active .mobile-nav-text { font-weight: 800; color: #0f172a; }
+}
